@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "transparansi-masyarakat-preview",
+      "displayName": "TransparansiMasyarakat",
+      "description": "Pratinjau interaktif portal cek dan sanggah bantuan sosial untuk warga desa.",
+      "actions": [
+        {
+          "name": "describe_portal",
+          "description": "Menjelaskan tujuan portal dan berkas aplikasi yang tersedia."
+        }
+      ]
+    }
+  ]
+}
