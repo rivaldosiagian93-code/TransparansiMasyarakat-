@@ -60,6 +60,18 @@ File [index.html](./index.html) memuat HTML, CSS, Tailwind CDN, dan JavaScript d
 
 Apps Script dan Google Sheets tersedia tanpa biaya hosting terpisah, tetapi tunduk pada kuota dan ketentuan Google. Aplikasi ini tidak memanggil Gemini API dan tidak menyertakan kunci API. Gemini dapat dipakai secara terpisah untuk membantu penyesuaian kode.
 
+## 6. Menjalankan & Deploy sebagai Aplikasi Vercel
+
+Proyek ini kini mendukung deployment langsung ke **Vercel** sekaligus tetap kompatibel dengan Google Apps Script:
+
+- [vercel.json](./vercel.json), [package.json](./package.json), [manifest.webmanifest](./manifest.webmanifest), dan [icon.svg](./icon.svg) menyiapkan aplikasi web & PWA.
+- Folder `api/` menyediakan Vercel Serverless Functions:
+  - `GET /api/public-data` ([api/public-data.js](./api/public-data.js))
+  - `POST /api/reports` ([api/reports.js](./api/reports.js))
+  - `GET /api/ticket` ([api/ticket.js](./api/ticket.js))
+- Untuk menjalankan lokal beserta endpoint `/api/*`: jalankan `npm start` (`node server.js`).
+- Untuk deploy ke Vercel: hubungkan repositori ini ke dashboard Vercel atau jalankan `npx vercel --prod` (tanpa perlu langkah build tambahan).
+
 ## Pratinjau canvas
 
 Canvas `transparansi-masyarakat` menayangkan `index.html` dari workspace pada alamat lokal komputer. Ia bukan tautan internet dan tidak menghubungkan pratinjau lokal ke Sheets; gunakan URL web app hasil deploy untuk penyimpanan online.

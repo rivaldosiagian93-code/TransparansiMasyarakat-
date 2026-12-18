@@ -1,0 +1,13 @@
+{
+  "name": "transparansi-masyarakat",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portal bantuan sosial desa bergaya ramah orang tua dan ilustrasi kartun, siap dijalankan sebagai aplikasi Vercel maupun Google Apps Script.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -4,203 +4,1001 @@
   <base target="_top">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8fafc">
-  <title>TransparansiMasyarakat — Portal Bantuan Sosial</title>
+  <meta name="theme-color" content="#0284c7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>TransparansiMasyarakat — Info Bantuan Warga Desa</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { --scale: 1; --ink: #0f172a; --blue: #0284c7; }
+    :root {
+      --scale: 1;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --cream: #fffdf6;
+      --card: #ffffff;
+      --sky: #0284c7;
+      --mint: #059669;
+      --coral: #ea580c;
+      --sunny: #f59e0b;
+    }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: calc(16px * var(--scale)); }
-    body { margin: 0; background: #f8fafc; color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif; font-size: calc(16px * var(--scale)); }
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(17px * var(--scale));
+    }
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 88% 6%, rgba(250, 204, 21, 0.18) 0%, transparent 30%),
+        radial-gradient(circle at 80% 45%, rgba(52, 211, 153, 0.10) 0%, transparent 34%);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .cartoon-font {
+      font-family: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+      letter-spacing: -0.01em;
+    }
+
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
-    .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
-    .surface { border: 1px solid #e2e8f0; background: #fff; border-radius: 24px; box-shadow: 0 4px 18px rgba(15, 23, 42, .035); }
-    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(248,250,252,.94); backdrop-filter: blur(14px); border-bottom: 1px solid #e2e8f0; }
-    .icon-box { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; color: #fff; background: linear-gradient(140deg,#0284c7,#0369a1); }
-    .btn { min-height: 48px; border: 0; border-radius: 15px; padding: 12px 19px; font-weight: 700; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(15,23,42,.1); }
-    .btn-blue { color: #fff; background: #0284c7; }
-    .btn-blue:hover { background: #0369a1; }
-    .btn-green { color: #fff; background: #16a34a; }
-    .btn-orange { color: #fff; background: #ea580c; }
-    .btn-light { color: #0f172a; background: #f1f5f9; }
-    .small-btn { border: 1px solid #cbd5e1; border-radius: 12px; background: white; padding: 8px 12px; font-weight: 700; }
-    .hero { padding: 60px 0 42px; }
-    .badge { display: inline-flex; gap: 7px; align-items: center; border: 1px solid #bae6fd; border-radius: 999px; background: #f0f9ff; color: #075985; padding: 8px 13px; font-size: .82em; font-weight: 700; }
-    .hero h1 { max-width: 800px; margin: 20px auto 13px; font-size: clamp(2.1rem, calc(5vw * var(--scale)), 3.65rem); line-height: 1.12; letter-spacing: -.05em; }
-    .hero p { max-width: 650px; margin: 0 auto; color: #475569; line-height: 1.75; }
-    .search-box { max-width: 800px; margin: 28px auto 0; padding: 9px; display: flex; gap: 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 20px; box-shadow: 0 10px 24px rgba(2,132,199,.08); }
-    .search-box input, .search-box select { min-width: 0; border: 0; background: transparent; padding: 10px 12px; }
-    .search-box input { flex: 1; }
-    .section { padding: 26px 0 50px; }
-    .section-title { margin: 0; font-size: clamp(1.35rem, 2vw, 1.8rem); letter-spacing: -.03em; }
-    .section-lead { margin: 8px 0 22px; color: #64748b; line-height: 1.7; }
-    .action-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-    .action-card { min-height: 185px; text-align: left; padding: 22px; border: 1px solid #e2e8f0; border-radius: 24px; background: white; box-shadow: 0 4px 18px rgba(15,23,42,.035); transition: transform .18s ease, box-shadow .18s ease; }
-    .action-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(15,23,42,.08); }
-    .action-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 15px; font-size: 1.35rem; margin-bottom: 17px; }
-    .action-card h3 { margin: 0 0 8px; font-size: 1.08em; }
-    .action-card p { margin: 0; color: #64748b; font-size: .9em; line-height: 1.65; }
-    .area-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-    .area-card { padding: 19px; }
-    .progress { height: 10px; margin: 14px 0 9px; overflow: hidden; border-radius: 999px; background: #e2e8f0; }
-    .progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#38bdf8,#0284c7); }
-    .muted { color: #64748b; }
-    .list-head { display:flex; align-items:end; justify-content:space-between; gap: 16px; }
-    .recipient-list { display: grid; gap: 11px; }
-    .recipient { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr auto; align-items: center; gap: 12px; padding: 15px 18px; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; }
-    .status { display: inline-flex; width: fit-content; border-radius: 999px; padding: 6px 10px; font-size: .77em; font-weight: 700; white-space: nowrap; }
-    .status-paid { background: #dcfce7; color: #166534; }
-    .status-process { background: #fef3c7; color: #92400e; }
-    .status-pending { background: #f1f5f9; color: #475569; }
-    .text-link { border: 0; color: #0369a1; background: transparent; font-weight: 700; }
-    .note-box { border: 1px solid #bae6fd; border-radius: 18px; background: #f0f9ff; color: #075985; padding: 16px 18px; line-height: 1.65; }
-    .floating { position: fixed; right: 22px; bottom: 20px; z-index: 15; border: 0; border-radius: 999px; padding: 13px 18px; background: #dcfce7; color: #166534; font-weight: 800; box-shadow: 0 7px 20px rgba(22,163,74,.19); }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; padding: 16px; background: rgba(15,23,42,.48); }
-    .modal-backdrop.open { display: grid; }
-    .modal { width: min(600px,100%); max-height: min(88vh,850px); overflow: auto; padding: 23px; border-radius: 26px; background: #fff; box-shadow: 0 25px 80px rgba(15,23,42,.25); }
-    .modal-head { display:flex; justify-content:space-between; align-items:flex-start; gap: 14px; margin-bottom: 19px; }
-    .modal-head h2 { margin:0; font-size:1.35em; }
-    .close-btn { width: 40px; height: 40px; border: 0; border-radius: 13px; background: #f1f5f9; font-size: 1.25rem; }
-    .field { display: grid; gap: 7px; margin: 13px 0; }
-    .field label { font-size: .9em; font-weight: 700; }
-    .field input, .field select, .field textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 13px; padding: 12px 13px; background: white; color: #0f172a; }
-    .field textarea { min-height: 88px; resize: vertical; }
-    .steps { display: flex; gap: 7px; margin-bottom: 20px; }
-    .steps span { height: 6px; flex: 1; border-radius: 999px; background: #e2e8f0; }
-    .steps span.active { background: #0284c7; }
-    .reason-grid { display: grid; gap: 9px; }
-    .reason-choice { display:flex; align-items:center; gap: 11px; text-align:left; border: 1px solid #cbd5e1; border-radius: 15px; background:#fff; padding: 14px; font-weight: 650; }
-    .reason-choice.selected { border-color:#0284c7; background:#f0f9ff; color:#075985; box-shadow:0 0 0 2px #bae6fd; }
-    .wizard-actions { display:flex; justify-content:space-between; gap:10px; margin-top:21px; }
-    .ticket-card { border:1px dashed #7dd3fc; background:#f0f9ff; border-radius:20px; padding:22px; text-align:center; }
-    .ticket-code { font-size:2rem; font-weight:800; letter-spacing:.08em; color:#0369a1; margin:9px 0 15px; }
-    .quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
-    .quiz-options button { min-height:64px; font-size:1.1em; }
-    .timeline { display:grid; gap:0; margin:22px 0; }
-    .timeline-step { position:relative; display:grid; grid-template-columns:36px 1fr; gap:12px; min-height:62px; }
-    .timeline-step:not(:last-child):before { content:""; position:absolute; left:16px; top:33px; width:3px; height:35px; background:#e2e8f0; }
-    .timeline-step.done:not(:last-child):before { background:#22c55e; }
-    .timeline-dot { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; border:2px solid #cbd5e1; color:#64748b; background:white; font-size:.8em; font-weight:800; }
-    .timeline-step.done .timeline-dot { border-color:#16a34a; color:white; background:#16a34a; }
-    .timeline-step.current .timeline-dot { border-color:#0284c7; color:#0369a1; background:#e0f2fe; }
-    .toast { position:fixed; z-index:60; bottom:82px; left:50%; transform:translateX(-50%); display:none; max-width:calc(100% - 32px); padding:12px 17px; border-radius:14px; color:white; background:#0f172a; box-shadow:0 8px 22px #0f172a33; }
-    .toast.show { display:block; }
-    .empty { padding:24px; text-align:center; color:#64748b; border:1px dashed #cbd5e1; border-radius:18px; }
-    footer { border-top:1px solid #e2e8f0; padding:27px 0 90px; color:#64748b; font-size:.85em; line-height:1.7; }
-    @media (max-width:760px) {
-      .hero { padding:42px 0 27px; }
-      .action-grid, .area-grid { grid-template-columns:1fr; }
-      .action-card { min-height:0; }
-      .search-box { flex-wrap:wrap; }
-      .search-box input { flex-basis:100%; min-height:48px; }
-      .search-box select { flex:1; min-height:48px; }
-      .recipient { grid-template-columns:1fr 1fr; gap:10px; }
-      .recipient .person-main { grid-column:1/-1; }
-      .recipient .row-action { grid-column:1/-1; justify-self:start; }
-      .list-head { align-items:flex-start; flex-direction:column; }
-      .floating { right:12px; bottom:12px; font-size:.88em; }
-      .topbar .wrap { flex-wrap:wrap; }
-      .topbar .wrap > div:last-child { width:100%; justify-content:flex-end; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 4px solid #38bdf8;
+      outline-offset: 3px;
     }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-mono-code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 28px));
+      margin-inline: auto;
+    }
+
+    /* Cartoon Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 246, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 3px solid #1e293b;
+    }
+
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      border: 2.5px solid #1e293b;
+      background: #38bdf8;
+      box-shadow: 0 4px 0 #1e293b;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .a11y-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2.5px solid #1e293b;
+      background: #fff;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+    .a11y-btn {
+      min-height: 40px;
+      min-width: 42px;
+      border: 0;
+      border-radius: 11px;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .a11y-btn:hover { background: #e0f2fe; color: #0369a1; }
+    .a11y-btn:active { transform: translateY(2px); }
+
+    .voice-btn {
+      min-height: 46px;
+      border: 2.5px solid #1e293b;
+      border-radius: 16px;
+      background: #fde047;
+      color: #1e293b;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 #1e293b;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+    .voice-btn:hover { background: #facc15; }
+    .voice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e293b; }
+    .voice-btn.speaking {
+      background: #0284c7;
+      color: #fff;
+      animation: pulseGlow 1.5s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 4px 0 #1e293b, 0 0 0 0 rgba(56, 189, 248, 0.5); }
+      50% { box-shadow: 0 4px 0 #1e293b, 0 0 0 8px rgba(56, 189, 248, 0); }
+    }
+
+    /* Chunky Cartoon Buttons */
+    .c-btn {
+      min-height: 54px;
+      border: 2.5px solid #1e293b;
+      border-radius: 18px;
+      padding: 12px 22px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .c-btn:hover { filter: brightness(1.03); }
+    .c-btn:active { transform: translateY(3px); }
+
+    .c-btn-blue { background: #0ea5e9; color: #fff; box-shadow: 0 5px 0 #0369a1; }
+    .c-btn-blue:active { box-shadow: 0 2px 0 #0369a1; }
+
+    .c-btn-green { background: #10b981; color: #fff; box-shadow: 0 5px 0 #047857; }
+    .c-btn-green:active { box-shadow: 0 2px 0 #047857; }
+
+    .c-btn-orange { background: #f97316; color: #fff; box-shadow: 0 5px 0 #c2410c; }
+    .c-btn-orange:active { box-shadow: 0 2px 0 #c2410c; }
+
+    .c-btn-yellow { background: #fde047; color: #1e293b; box-shadow: 0 5px 0 #ca8a04; }
+    .c-btn-yellow:active { box-shadow: 0 2px 0 #ca8a04; }
+
+    .c-btn-white { background: #fff; color: #1e293b; box-shadow: 0 5px 0 #94a3b8; }
+    .c-btn-white:active { box-shadow: 0 2px 0 #94a3b8; }
+
+    /* Cartoon Cards */
+    .c-card {
+      background: var(--card);
+      border: 2.5px solid #1e293b;
+      border-radius: 26px;
+      box-shadow: 0 6px 0 #cbd5e1;
+    }
+
+    /* Hero */
+    .hero-box {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fffdf6 100%);
+      border: 2.5px solid #1e293b;
+      border-radius: 30px;
+      box-shadow: 0 8px 0 #bae6fd;
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trust-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 2px solid #1e293b;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+
+    .step-bubble {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid #1e293b;
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 3px 0 #cbd5e1;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid #1e293b;
+      background: #fde047;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Search Bar */
+    .search-shell {
+      background: #fff;
+      border: 3px solid #1e293b;
+      border-radius: 22px;
+      box-shadow: 0 6px 0 #1e293b;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 12px;
+      min-width: 0;
+    }
+    .search-shell input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 12px 4px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e293b;
+      outline: none !important;
+    }
+    .search-shell input::placeholder { color: #64748b; font-weight: 500; }
+    .search-divider { width: 2px; height: 34px; background: #cbd5e1; flex-shrink: 0; }
+    .search-shell select {
+      border: 0;
+      background: transparent;
+      padding: 12px 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      outline: none !important;
+      max-width: 220px;
+    }
+    .clear-search-btn {
+      width: 34px;
+      height: 34px;
+      border: 2px solid #1e293b;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 800;
+      display: none;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .clear-search-btn.visible { display: grid; }
+
+    /* Big Cartoon Service Cards */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      text-align: left;
+      padding: 22px;
+      border: 2.5px solid #1e293b;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); }
+    .service-card:active { transform: translateY(2px); }
+
+    .service-green { background: #ecfdf5; box-shadow: 0 7px 0 #10b981; }
+    .service-orange { background: #fff7ed; box-shadow: 0 7px 0 #f97316; }
+    .service-blue { background: #f0f9ff; box-shadow: 0 7px 0 #0ea5e9; }
+
+    .service-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 15px;
+      border: 2px solid #1e293b;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #fff;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+
+    /* Area Cards */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .area-card {
+      width: 100%;
+      text-align: left;
+      padding: 20px;
+      border: 2.5px solid #1e293b;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 5px 0 #94a3b8;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
+    }
+    .area-card:hover { transform: translateY(-2px); background: #f0f9ff; }
+    .area-card.active {
+      background: #e0f2fe;
+      box-shadow: 0 5px 0 #0284c7;
+    }
+
+    .progress {
+      height: 16px;
+      margin: 14px 0 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      border: 2px solid #1e293b;
+      background: #f1f5f9;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #0ea5e9,
+        #0ea5e9 10px,
+        #38bdf8 10px,
+        #38bdf8 20px
+      );
+      transition: width 0.45s ease;
+    }
+
+    /* Filter Chips */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-chip {
+      min-height: 44px;
+      border: 2px solid #1e293b;
+      border-radius: 999px;
+      background: #fff;
+      color: #1e293b;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .filter-chip:active { transform: translateY(2px); }
+    .filter-chip.active {
+      background: #1e293b;
+      color: #fff;
+      box-shadow: 0 3px 0 #0ea5e9;
+    }
+
+    /* Recipient Cards */
+    .recipient-list { display: grid; gap: 12px; }
+    .recipient {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border: 2.5px solid #1e293b;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 5px 0 #cbd5e1;
+    }
+    .avatar-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      border: 2px solid #1e293b;
+      background: #fde047;
+      color: #1e293b;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .program-pill {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      border: 2px solid #1e293b;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status-paid { background: #bbf7d0; color: #14532d; }
+    .status-process { background: #fef08a; color: #713f12; }
+    .status-pending { background: #e2e8f0; color: #334155; }
+
+    .detail-btn {
+      min-height: 44px;
+      border: 2px solid #1e293b;
+      border-radius: 14px;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      padding: 9px 15px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+    .detail-btn:hover { background: #bae6fd; }
+    .detail-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #1e293b; }
+
+    /* Floating Helper */
+    .floating {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 25;
+      border: 2.5px solid #1e293b;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: #a7f3d0;
+      color: #064e3b;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 0 #1e293b;
+      transition: transform 0.14s ease;
+    }
+    .floating:hover { transform: translateY(-2px); background: #6ee7b7; }
+    .floating:active { transform: translateY(2px); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(620px, 100%);
+      max-height: min(90vh, 880px);
+      overflow: auto;
+      padding: 24px;
+      border-radius: 28px;
+      background: #fffdf6;
+      border: 3px solid #1e293b;
+      box-shadow: 0 10px 0 #1e293b;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.45rem; }
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #1e293b;
+      border-radius: 14px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+
+    .field { display: grid; gap: 8px; margin: 15px 0; }
+    .field label { font-size: 1rem; font-weight: 800; color: #1e293b; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 52px;
+      border: 2.5px solid #1e293b;
+      border-radius: 16px;
+      padding: 12px 15px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .field textarea { min-height: 98px; resize: vertical; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .step-item {
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .step-item.active {
+      border-color: #1e293b;
+      background: #fde047;
+      color: #1e293b;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+    .step-item.done {
+      border-color: #1e293b;
+      background: #bbf7d0;
+      color: #14532d;
+    }
+
+    .reason-grid { display: grid; gap: 10px; }
+    .reason-choice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      border: 2.5px solid #1e293b;
+      border-radius: 18px;
+      background: #fff;
+      padding: 15px 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .reason-choice.selected {
+      background: #e0f2fe;
+      box-shadow: 0 4px 0 #0284c7;
+    }
+    .radio-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2.5px solid #1e293b;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .reason-choice.selected .radio-ring { background: #0284c7; }
+    .reason-choice.selected .radio-ring::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .upload-zone {
+      position: relative;
+      border: 2.5px dashed #1e293b;
+      border-radius: 18px;
+      background: #e0f2fe;
+      padding: 20px;
+      text-align: center;
+    }
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .wizard-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    .ticket-card {
+      border: 2.5px dashed #1e293b;
+      background: #f0f9ff;
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .ticket-code {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0369a1;
+      margin: 10px 0 18px;
+      background: #fff;
+      border: 2px solid #1e293b;
+      border-radius: 16px;
+      display: inline-block;
+      padding: 8px 20px;
+    }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 0; margin: 18px 0 4px; }
+    .timeline-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding-bottom: 22px;
+    }
+    .timeline-step:last-child { padding-bottom: 0; }
+    .timeline-step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: 0;
+      width: 4px;
+      background: #cbd5e1;
+    }
+    .timeline-step.done:not(:last-child)::before { background: #10b981; }
+    .timeline-dot {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2.5px solid #1e293b;
+      color: #475569;
+      background: #fff;
+      font-weight: 800;
+      z-index: 1;
+    }
+    .timeline-step.done .timeline-dot { background: #34d399; color: #064e3b; }
+    .timeline-step.current .timeline-dot { background: #fde047; color: #1e293b; }
+
+    .toast {
+      position: fixed;
+      z-index: 60;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100% - 32px);
+      padding: 13px 20px;
+      border-radius: 16px;
+      border: 2.5px solid #fff;
+      color: #fff;
+      background: #1e293b;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty {
+      padding: 28px 20px;
+      text-align: center;
+      color: #475569;
+      border: 2.5px dashed #94a3b8;
+      border-radius: 22px;
+      background: #fff;
+    }
+
+    footer {
+      border-top: 3px solid #1e293b;
+      background: #e0f2fe;
+      padding: 32px 0 100px;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .action-grid, .area-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .search-shell { flex-direction: column; align-items: stretch; padding: 10px; }
+      .search-divider { width: 100%; height: 2px; }
+      .search-shell select { max-width: none; width: 100%; }
+      .recipient { grid-template-columns: 1fr auto; }
+      .recipient .person-main { grid-column: 1 / -1; }
+      .recipient .row-action { grid-column: 1 / -1; width: 100%; }
+      .floating { right: 12px; bottom: 12px; font-size: 0.88rem; padding: 10px 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="wrap flex items-center justify-between gap-3 py-3">
+    <div class="wrap flex flex-wrap items-center justify-between gap-3 py-3">
       <a href="#" class="flex items-center gap-3 no-underline text-slate-900" aria-label="TransparansiMasyarakat, beranda">
-        <span class="icon-box" aria-hidden="true">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 20 6v5.5c0 5.2-3.4 8.7-8 10.1-4.6-1.4-8-4.9-8-10.1V6l8-3.2Z" stroke="white" stroke-width="1.8"/><path d="M8 12.2 10.6 15 16 9.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-badge" aria-hidden="true">
+          <!-- Cartoon Village House with Heart -->
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+            <path d="M8 24 24 10 40 24V40H8V24Z" fill="#FFFDF6" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M5 25 24 8 43 25" stroke="#EA580C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="19" y="26" width="10" height="14" rx="2" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+            <path d="M24 18c-1.8-2.3-5.5-1.1-4.2 1.9.8 1.9 4.2 3.8 4.2 3.8s3.4-1.9 4.2-3.8C29.5 16.9 25.8 15.7 24 18Z" fill="#EF4444" stroke="#1E293B" stroke-width="1.8"/>
+          </svg>
         </span>
-        <span><strong class="block text-base leading-tight">TransparansiMasyarakat</strong><small class="block text-xs text-slate-500 mt-1">Portal Bantuan Sosial Desa</small></span>
+        <span>
+          <strong class="cartoon-font block text-lg font-bold leading-tight text-slate-900">Info Bantuan Desa</strong>
+          <small class="block text-xs font-bold text-slate-600">TransparansiMasyarakat</small>
+        </span>
       </a>
-      <div class="flex items-center gap-2" aria-label="Pengaturan aksesibilitas">
-        <button class="small-btn" id="fontDown" type="button" aria-label="Kecilkan ukuran tulisan">A−</button>
-        <button class="small-btn" id="fontUp" type="button" aria-label="Besarkan ukuran tulisan">A+</button>
-        <button class="btn btn-light !min-h-10 !rounded-full !px-3 !py-2 text-sm" id="speakGuide" type="button">🔊 <span class="hidden sm:inline">Dengarkan Panduan</span><span class="sm:hidden">Panduan</span></button>
+
+      <div class="flex flex-wrap items-center gap-2 ml-auto">
+        <div class="a11y-pill" aria-label="Atur besar tulisan">
+          <button class="a11y-btn" id="fontDown" type="button" aria-label="Kecilkan tulisan">A−</button>
+          <span class="px-1.5 text-xs font-extrabold text-slate-700 tabular-nums" id="fontScaleLabel">100%</span>
+          <button class="a11y-btn" id="fontUp" type="button" aria-label="Besarkan tulisan">A+</button>
+        </div>
+
+        <button class="voice-btn" id="speakGuide" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span id="speakLabel">Dengarkan Suara</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero text-center">
+    <!-- Hero Section with Cartoon Illustration -->
+    <section class="pt-6 pb-4">
       <div class="wrap">
-        <span class="badge">✓ Transparan <span aria-hidden="true">•</span> Aman <span aria-hidden="true">•</span> Gratis</span>
-        <h1>Cek apakah nama Anda atau tetangga sudah dapat bantuan?</h1>
-        <p>Gunakan portal ini untuk melihat informasi bantuan, mengusulkan warga yang membutuhkan, atau menyampaikan laporan dengan mudah.</p>
-        <form class="search-box" id="searchForm" role="search">
-          <label class="sr-only" for="searchInput">Cari nama atau bantuan</label>
-          <input id="searchInput" type="search" placeholder="Ketik nama atau jenis bantuan…" autocomplete="off">
-          <label class="sr-only" for="areaFilter">Pilih dusun dan RT</label>
-          <select id="areaFilter"><option value="">Semua Dusun / RT</option></select>
-          <button class="btn btn-blue w-full sm:w-auto" type="submit">Cari Nama</button>
-        </form>
-        <p id="searchMessage" class="mt-3 text-sm text-slate-600" aria-live="polite"></p>
+        <div class="hero-box">
+          <div class="grid lg:grid-cols-[1.25fr_0.95fr] gap-6 items-center">
+            <div>
+              <span class="trust-sticker">
+                <span>✓ Gratis</span>
+                <span aria-hidden="true">•</span>
+                <span>Tanpa Daftar Akun</span>
+                <span aria-hidden="true">•</span>
+                <span>Aman</span>
+              </span>
+              <h1 class="mt-4 mb-3 text-3xl sm:text-4xl lg:text-[2.7rem] font-bold leading-tight text-slate-900">
+                Cek Bantuan Warga Desa dengan Mudah
+              </h1>
+              <p class="m-0 text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
+                Bapak/Ibu bisa mencari nama penerima bantuan, mengusulkan warga yang kesusahan, atau memantau laporan hanya dari HP.
+              </p>
+
+              <!-- 3-Step Visual Guide -->
+              <div class="grid sm:grid-cols-3 gap-2.5 mt-5">
+                <div class="step-bubble"><span class="step-num">1</span><span>Tulis nama di kotak bawah</span></div>
+                <div class="step-bubble"><span class="step-num">2</span><span>Atau pilih 3 menu warna</span></div>
+                <div class="step-bubble"><span class="step-num">3</span><span>Simpan kode tiketnya</span></div>
+              </div>
+            </div>
+
+            <!-- Cheerful Cartoon Village Scene SVG -->
+            <div class="flex justify-center" aria-hidden="true">
+              <svg viewBox="0 0 360 250" class="w-full max-w-[350px] drop-shadow-sm" fill="none">
+                <!-- Sky & Clouds -->
+                <circle cx="298" cy="48" r="24" fill="#FDE047" stroke="#1E293B" stroke-width="3.5"/>
+                <path d="M52 54c0-10 9-18 20-18 3-8 12-13 22-11 10 2 16 10 15 19 8 1 14 7 14 15 0 9-8 15-18 15H64c-8 0-12-6-12-20Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                <!-- Green Village Hills -->
+                <path d="M16 218c34-36 92-48 164-32 68 15 124-12 164 32v14H16v-14Z" fill="#6EE7B7" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- Tree -->
+                <rect x="44" y="154" width="12" height="36" rx="4" fill="#B45309" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="50" cy="138" r="24" fill="#34D399" stroke="#1E293B" stroke-width="3.5"/>
+                <!-- Cozy Village House -->
+                <rect x="234" y="136" width="84" height="68" rx="8" fill="#FFF7ED" stroke="#1E293B" stroke-width="3.5"/>
+                <path d="M222 140 276 96l54 44" fill="#FB923C" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                <rect x="266" y="164" width="22" height="40" rx="4" fill="#FBBF24" stroke="#1E293B" stroke-width="3"/>
+                <rect x="244" y="152" width="14" height="14" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+                <!-- Friendly Cartoon Citizen Left (Ibu) -->
+                <circle cx="116" cy="126" r="22" fill="#FDE68A" stroke="#1E293B" stroke-width="3.5"/>
+                <path d="M94 124c0-16 10-26 22-26s22 10 22 26c-6-6-38-6-44 0Z" fill="#F472B6" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="109" cy="126" r="2.5" fill="#1E293B"/>
+                <circle cx="123" cy="126" r="2.5" fill="#1E293B"/>
+                <path d="M110 134c3 4 9 4 12 0" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M92 204c0-26 10-44 24-44s24 18 24 44H92Z" fill="#EC4899" stroke="#1E293B" stroke-width="3.5"/>
+                <!-- Friendly Cartoon Citizen Right (Bapak) -->
+                <circle cx="176" cy="120" r="22" fill="#FDE68A" stroke="#1E293B" stroke-width="3.5"/>
+                <path d="M155 110c4-11 38-11 42 0H155Z" fill="#1E293B"/>
+                <circle cx="169" cy="120" r="2.5" fill="#1E293B"/>
+                <circle cx="183" cy="120" r="2.5" fill="#1E293B"/>
+                <path d="M170 128c3 4 9 4 12 0" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M150 204c0-28 11-46 26-46s26 18 26 46H150Z" fill="#0EA5E9" stroke="#1E293B" stroke-width="3.5"/>
+                <!-- Aid Box with Heart -->
+                <rect x="128" y="168" width="42" height="36" rx="8" fill="#FDE047" stroke="#1E293B" stroke-width="3.5"/>
+                <path d="M149 180c-2-2.6-6.2-1.2-4.8 2.2 1 2.2 4.8 4.4 4.8 4.4s3.8-2.2 4.8-4.4c1.4-3.4-2.8-4.8-4.8-2.2Z" fill="#EF4444" stroke="#1E293B" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <form class="search-shell" id="searchForm" role="search">
+            <div class="search-input-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <label class="sr-only" for="searchInput">Ketik nama warga atau bantuan</label>
+              <input id="searchInput" type="search" placeholder="Tulis nama Bapak/Ibu, tetangga, atau PKH / BPNT…" autocomplete="off">
+              <button type="button" id="clearSearch" class="clear-search-btn" aria-label="Hapus tulisan">×</button>
+            </div>
+            <span class="search-divider" aria-hidden="true"></span>
+            <select id="areaFilter" aria-label="Pilih dusun dan RT">
+              <option value="">Semua Dusun / RT</option>
+            </select>
+            <button class="c-btn c-btn-blue w-full md:w-auto" type="submit">Cari Nama</button>
+          </form>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-700">
+            <span id="searchMessage" aria-live="polite"></span>
+            <span id="modeBadge" class="inline-flex items-center gap-2 rounded-full border-2 border-slate-800 bg-white px-3 py-1 text-xs font-extrabold"></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section !pt-2">
+    <!-- 3 Big Cartoon Service Cards -->
+    <section class="py-6">
       <div class="wrap">
-        <h2 class="sr-only">Pilihan layanan</h2>
+        <div class="mb-4">
+          <h2 class="text-2xl sm:text-3xl font-bold m-0 text-slate-900">Mau melakukan apa hari ini?</h2>
+          <p class="mt-1 mb-0 text-slate-700 font-medium">Pilih salah satu kotak warna di bawah ini:</p>
+        </div>
+
         <div class="action-grid">
-          <button class="action-card" type="button" data-open-wizard="usul">
-            <span class="action-icon bg-green-100 text-green-700" aria-hidden="true">🤝</span>
-            <h3>Ajukan Warga Butuh Bantuan</h3>
-            <p>Usulkan diri atau tetangga yang layak tapi belum terdaftar.</p>
+          <button class="service-card service-green" type="button" data-open-wizard="usul">
+            <div>
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-block rounded-full border-2 border-slate-800 bg-white px-3 py-1 text-xs font-extrabold text-emerald-800">MENU 1 • USULAN</span>
+                <!-- Cartoon Helping Box Mascot -->
+                <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28" fill="#A7F3D0" stroke="#1E293B" stroke-width="3"/>
+                  <rect x="17" y="25" width="30" height="24" rx="6" fill="#FDE047" stroke="#1E293B" stroke-width="3"/>
+                  <path d="M17 32h30" stroke="#1E293B" stroke-width="3"/>
+                  <path d="M32 14c-2.5-3.2-7.5-1.5-5.8 2.6 1.2 2.7 5.8 5.4 5.8 5.4s4.6-2.7 5.8-5.4c1.7-4.1-3.3-5.8-5.8-2.6Z" fill="#EF4444" stroke="#1E293B" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1.5">Ajukan Warga Butuh Bantuan</h3>
+              <p class="text-base text-slate-700 m-0 leading-relaxed">Untuk Bapak/Ibu atau tetangga yang kesusahan tapi belum terdaftar.</p>
+            </div>
+            <span class="service-pill bg-emerald-600">Ajukan Sekarang →</span>
           </button>
-          <button class="action-card" type="button" data-open-wizard="sanggah">
-            <span class="action-icon bg-orange-100 text-orange-700" aria-hidden="true">📣</span>
-            <h3>Lapor Salah Sasaran</h3>
-            <p>Laporkan jika penerima sudah mampu. Identitas pelapor tidak diminta.</p>
+
+          <button class="service-card service-orange" type="button" data-open-wizard="sanggah">
+            <div>
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-block rounded-full border-2 border-slate-800 bg-white px-3 py-1 text-xs font-extrabold text-orange-800">MENU 2 • LAPOR</span>
+                <!-- Cartoon Megaphone Mascot -->
+                <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28" fill="#FED7AA" stroke="#1E293B" stroke-width="3"/>
+                  <path d="M16 30l24-11v26L16 34v-4Z" fill="#FB923C" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                  <rect x="20" y="36" width="7" height="12" rx="3" fill="#FFF" stroke="#1E293B" stroke-width="2.8"/>
+                  <path d="M45 27c3 2 3 8 0 10" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1.5">Lapor Jika Salah Sasaran</h3>
+              <p class="text-base text-slate-700 m-0 leading-relaxed">Kalau ada penerima yang sudah mampu atau pindah rumah. Nama Anda aman.</p>
+            </div>
+            <span class="service-pill bg-orange-600">Buat Laporan →</span>
           </button>
-          <button class="action-card" type="button" id="openTrack">
-            <span class="action-icon bg-sky-100 text-sky-700" aria-hidden="true">🧾</span>
-            <h3>Cek Status Laporan Saya</h3>
-            <p>Lihat proses laporan dengan memasukkan kode tiket.</p>
+
+          <button class="service-card service-blue" type="button" id="openTrack">
+            <div>
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-block rounded-full border-2 border-slate-800 bg-white px-3 py-1 text-xs font-extrabold text-sky-800">MENU 3 • CEK TIKET</span>
+                <!-- Cartoon Ticket Check Mascot -->
+                <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28" fill="#BAE6FD" stroke="#1E293B" stroke-width="3"/>
+                  <rect x="16" y="18" width="32" height="28" rx="6" fill="#FFF" stroke="#1E293B" stroke-width="3"/>
+                  <path d="M23 32l6 6 12-12" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1.5">Cek Proses Laporan Saya</h3>
+              <p class="text-base text-slate-700 m-0 leading-relaxed">Masukkan nomor tiket untuk lihat laporan sudah diproses sampai mana.</p>
+            </div>
+            <span class="service-pill bg-sky-600">Cek Nomor Tiket →</span>
           </button>
         </div>
       </div>
     </section>
 
-    <section class="section !pt-3" id="transparansi">
+    <!-- Area Quotas -->
+    <section class="py-6" id="transparansi">
       <div class="wrap">
-        <div class="mb-7">
-          <h2 class="section-title">Penyaluran bantuan per wilayah</h2>
-          <p class="section-lead">Angka contoh ini dapat diperbarui oleh pengelola desa melalui Google Sheets.</p>
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 m-0">Jatah Bantuan di Tiap Wilayah</h2>
+            <p class="mt-1 mb-0 text-slate-700 font-medium">Tekan salah satu kotak dusun untuk melihat daftar penerimanya di bawah.</p>
+          </div>
+          <button type="button" id="resetAreaFilter" class="hidden c-btn c-btn-white !min-h-[42px] !py-2 !px-4 !text-sm">Lihat Semua Wilayah</button>
         </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5" id="kpiStrip" aria-live="polite"></div>
         <div class="area-grid" id="areaList" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="section !pt-0">
+    <!-- Recipients List -->
+    <section class="py-6" id="daftar-penerima">
       <div class="wrap">
-        <div class="list-head mb-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
           <div>
-            <h2 class="section-title">Daftar penerima bantuan</h2>
-            <p class="section-lead !mb-0">Nama ditampilkan sebagian untuk menjaga kenyamanan warga.</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 m-0">Daftar Warga Penerima Bantuan</h2>
+            <p class="mt-1 mb-0 text-slate-700 font-medium">Nama belakang disamarkan dengan tanda bintang (*****) untuk menjaga privasi.</p>
           </div>
-          <span class="text-sm text-slate-500" id="recipientCount" aria-live="polite"></span>
+          <span class="rounded-full border-2 border-slate-800 bg-white px-3.5 py-1.5 text-sm font-extrabold text-slate-800 tabular-nums w-fit" id="recipientCount" aria-live="polite"></span>
         </div>
+
+        <div class="filter-bar mb-5" id="statusFilterBar" role="group" aria-label="Pilih status bantuan">
+          <button type="button" class="filter-chip active" data-status="">Semua</button>
+          <button type="button" class="filter-chip" data-status="Sudah Cair">✓ Sudah Cair</button>
+          <button type="button" class="filter-chip" data-status="Sedang Diurus">⏳ Sedang Diurus</button>
+          <button type="button" class="filter-chip" data-status="Belum Cair">• Belum Cair</button>
+        </div>
+
         <div class="recipient-list" id="recipientList" aria-live="polite"></div>
-        <div class="note-box mt-5">Informasi di halaman ini adalah contoh untuk demonstrasi. Keputusan penerima bantuan tetap mengikuti pemeriksaan dan ketentuan resmi pemerintah.</div>
       </div>
     </section>
 
-    <section class="section !pt-0" id="kuis">
+    <!-- Cartoon Quiz Section -->
+    <section class="py-8 pb-16" id="kuis">
       <div class="wrap">
-        <div class="surface p-6 sm:p-8">
-          <div class="max-w-3xl">
-            <span class="badge">Cek mandiri, gratis</span>
-            <h2 class="section-title mt-4">Kira-kira saya memenuhi syarat?</h2>
-            <p class="section-lead">Jawab empat pertanyaan sederhana. Hasilnya hanya gambaran awal, bukan keputusan resmi.</p>
-            <button type="button" id="startQuiz" class="btn btn-blue">Mulai Cek Kelayakan</button>
-            <div id="quizArea" class="mt-5" aria-live="polite"></div>
+        <div class="c-card p-6 sm:p-8 bg-[#FEF9C3]">
+          <div class="grid md:grid-cols-[1.4fr_0.8fr] gap-6 items-center">
+            <div>
+              <span class="inline-block rounded-full border-2 border-slate-800 bg-white px-3.5 py-1 text-xs font-extrabold text-slate-900">TANYA JAWAB SINGKAT • GRATIS</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-3 mb-2">Kira-kira Bapak/Ibu Bisa Dapat Bantuan?</h2>
+              <p class="text-slate-800 font-medium mb-5">Tekan tombol di bawah, lalu jawab 4 pertanyaan mudah (Ya atau Tidak). Hasilnya langsung keluar.</p>
+              <button type="button" id="startQuiz" class="c-btn c-btn-green">Mulai Cek Sekarang →</button>
+              <div id="quizArea" class="mt-5" aria-live="polite"></div>
+            </div>
+            <div class="flex justify-center" aria-hidden="true">
+              <!-- Cartoon Clipboard Mascot -->
+              <svg viewBox="0 0 200 190" class="w-44 sm:w-52" fill="none">
+                <rect x="42" y="26" width="116" height="146" rx="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="4.5"/>
+                <rect x="70" y="14" width="60" height="24" rx="10" fill="#38BDF8" stroke="#1E293B" stroke-width="4"/>
+                <circle cx="80" cy="76" r="6" fill="#1E293B"/>
+                <circle cx="120" cy="76" r="6" fill="#1E293B"/>
+                <path d="M88 90c6 7 18 7 24 0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                <rect x="64" y="114" width="22" height="22" rx="6" fill="#6EE7B7" stroke="#1E293B" stroke-width="3"/>
+                <path d="M69 125l4 4 8-8" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M98 125h38" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                <rect x="64" y="144" width="22" height="14" rx="5" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/>
+                <path d="M98 151h30" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -208,341 +1006,917 @@
   </main>
 
   <footer>
-    <div class="wrap">
-      <strong class="text-slate-800">TransparansiMasyarakat</strong> · Contoh portal layanan publik untuk warga desa.<br>
-      Bila ada keadaan darurat atau pertanyaan tentang keputusan bantuan, silakan hubungi atau datang ke kantor desa.
+    <div class="wrap flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <strong class="cartoon-font text-lg text-slate-900">TransparansiMasyarakat — Info Bantuan Desa</strong>
+        <p class="mt-1 mb-0 font-medium">Data contoh disediakan untuk simulasi. Keputusan bantuan tetap dilakukan resmi oleh pemerintah desa.</p>
+      </div>
+      <div class="font-bold text-slate-800 sm:text-right">
+        Jika kesulitan memakai HP, silakan datang ke Kantor Desa.
+      </div>
     </div>
   </footer>
 
-  <button class="floating" id="helpButton" type="button">Butuh Bantuan? Tanya Petugas Desa</button>
+  <button class="floating" id="helpButton" type="button">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+    </svg>
+    <span>Bingung? Tanya Petugas</span>
+  </button>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Wizard Modal -->
   <div class="modal-backdrop" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
     <div class="modal">
-      <div class="modal-head"><div><h2 id="wizardTitle">Ajukan warga butuh bantuan</h2><p class="muted mt-1 text-sm" id="wizardSubtitle">Isi tiga langkah singkat.</p></div><button class="close-btn" type="button" data-close aria-label="Tutup">×</button></div>
-      <div class="steps" aria-label="Langkah laporan"><span class="active"></span><span></span><span></span></div>
+      <div class="modal-head">
+        <div>
+          <h2 id="wizardTitle">Ajukan warga butuh bantuan</h2>
+          <p class="text-slate-600 font-semibold mt-1 text-sm mb-0" id="wizardSubtitle">Langkah 1 dari 3</p>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Tutup">×</button>
+      </div>
+      <div class="stepper" id="wizardStepper" aria-label="Tahapan">
+        <div class="step-item active">1. Nama &amp; Alamat</div>
+        <div class="step-item">2. Alasan</div>
+        <div class="step-item">3. Foto &amp; Kirim</div>
+      </div>
       <div id="wizardBody"></div>
       <div class="wizard-actions" id="wizardActions"></div>
     </div>
   </div>
 
+  <!-- Ticket Modal -->
   <div class="modal-backdrop" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
     <div class="modal">
-      <div class="modal-head"><div><h2 id="ticketTitle">Lihat proses laporan</h2><p class="muted mt-1 text-sm">Masukkan kode yang diberikan setelah laporan dikirim.</p></div><button class="close-btn" type="button" data-close aria-label="Tutup">×</button></div>
+      <div class="modal-head">
+        <div>
+          <h2 id="ticketTitle">Cek Proses Laporan</h2>
+          <p class="text-slate-600 font-semibold mt-1 text-sm mb-0">Masukkan kode tiket yang didapat saat mengirim laporan.</p>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Tutup">×</button>
+      </div>
       <form id="trackForm">
-        <div class="field"><label for="ticketInput">Kode tiket</label><input id="ticketInput" required maxlength="20" placeholder="Contoh: TM-1024"></div>
-        <button class="text-link text-sm" id="exampleTicket" type="button">Coba contoh TM-1024</button>
-        <button class="btn btn-blue w-full mt-4" type="submit">Lihat Proses Laporan</button>
+        <div class="field">
+          <label for="ticketInput">Kode tiket Anda</label>
+          <input id="ticketInput" required maxlength="20" placeholder="Contoh: TM-1024" class="font-mono-code uppercase text-lg">
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sm font-bold text-slate-600">Coba contoh:</span>
+          <button class="rounded-xl border-2 border-slate-800 bg-yellow-200 px-3 py-1.5 text-sm font-extrabold font-mono-code" id="exampleTicket" type="button">TM-1024</button>
+          <button class="rounded-xl border-2 border-slate-800 bg-yellow-200 px-3 py-1.5 text-sm font-extrabold font-mono-code" id="exampleTicket2" type="button">TM-1025</button>
+        </div>
+        <button class="c-btn c-btn-blue w-full mt-4" type="submit">Lihat Proses Sekarang</button>
       </form>
       <div id="timelineResult"></div>
     </div>
   </div>
 
+  <!-- Help Modal -->
   <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal">
-      <div class="modal-head"><div><h2 id="helpTitle">Bantuan untuk warga</h2><p class="muted mt-1 text-sm">Kami siap membantu langkah-langkahnya.</p></div><button class="close-btn" type="button" data-close aria-label="Tutup">×</button></div>
-      <div class="note-box">Bila kesulitan memakai halaman ini, silakan datang ke kantor desa dan minta bantuan petugas pelayanan. Bawa KTP atau KK bila tersedia. Nomor telepon desa dapat ditambahkan oleh pengelola setelah mendapat persetujuan.</div>
-      <button class="btn btn-blue w-full mt-5" type="button" data-close>Tutup</button>
+      <div class="modal-head">
+        <div>
+          <h2 id="helpTitle">Bantuan untuk Bapak / Ibu</h2>
+          <p class="text-slate-600 font-semibold mt-1 text-sm mb-0">Panduan singkat agar mudah digunakan.</p>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Tutup">×</button>
+      </div>
+      <div class="space-y-4 text-base text-slate-800 font-medium">
+        <div class="rounded-2xl border-2 border-slate-800 bg-emerald-100 p-4">
+          <strong>Jika kesulitan memakai HP:</strong><br>
+          Datang langsung ke <strong>Kantor Desa</strong> dan minta bantuan petugas. Jangan lupa bawa <strong>KTP dan Kartu Keluarga (KK)</strong>.
+        </div>
+        <div class="rounded-2xl border-2 border-slate-800 bg-white p-4 space-y-2">
+          <div class="font-extrabold">Cara mudah memakai halaman ini:</div>
+          <ul class="m-0 pl-5 space-y-1.5">
+            <li>Tekan tombol <strong>A+</strong> di kanan atas agar tulisan jadi lebih besar.</li>
+            <li>Tekan tombol kuning <strong>Dengarkan Suara</strong> untuk mendengar penjelasan otomatis.</li>
+            <li>Catat <strong>Kode Tiket</strong> (misal <span class="font-mono-code font-bold">TM-2041</span>) setelah mengirim usulan/laporan.</li>
+          </ul>
+        </div>
+      </div>
+      <button class="c-btn c-btn-blue w-full mt-5" type="button" data-close>Tutup</button>
     </div>
   </div>
 
+  <!-- Detail Modal -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="modal">
-      <div class="modal-head"><div><h2 id="detailTitle">Informasi bantuan</h2><p class="muted mt-1 text-sm">Ajukan pertanyaan atau sanggahan jika diperlukan.</p></div><button class="close-btn" type="button" data-close aria-label="Tutup">×</button></div>
-      <p class="muted leading-7">Untuk menjaga keamanan data, portal hanya menampilkan nama yang disamarkan. Bila informasi ini perlu diperiksa, silakan sampaikan laporan kepada petugas desa.</p>
-      <button class="btn btn-orange w-full mt-3" type="button" id="detailReport">Laporkan Salah Sasaran</button>
+      <div class="modal-head">
+        <div>
+          <h2 id="detailTitle">Keterangan Penerima Bantuan</h2>
+          <p class="text-slate-600 font-semibold mt-1 text-sm mb-0">Nama belakang disamarkan untuk menjaga privasi warga.</p>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Tutup">×</button>
+      </div>
+      <div id="detailSummary" class="rounded-2xl border-2 border-slate-800 bg-white p-4 mb-4"></div>
+      <p class="text-slate-700 text-base font-medium m-0">Jika menurut Bapak/Ibu orang ini sudah mampu atau pindah rumah, silakan laporkan lewat tombol oranye di bawah.</p>
+      <div class="flex flex-col sm:flex-row gap-3 mt-5">
+        <button class="c-btn c-btn-white flex-1" type="button" data-close>Tutup</button>
+        <button class="c-btn c-btn-orange flex-1" type="button" id="detailReport">Laporkan Salah Sasaran</button>
+      </div>
     </div>
   </div>
 
   <script>
     (function() {
       'use strict';
-      var demoNames = ['Budi Santoso','Siti Aminah','Dedi Pratama','Rina Wulandari','Agus Setiawan','Maya Lestari'];
+
+      var demoNames = ['Budi Santoso', 'Siti Aminah', 'Dedi Pratama', 'Rina Wulandari', 'Agus Setiawan', 'Maya Lestari'];
       var demo = {
         recipients: [
-          {name:'Budi S*****',dusun:'Krajan',rt:'02',assistance:'PKH',status:'Sudah Cair'},
-          {name:'Siti A*****',dusun:'Krajan',rt:'02',assistance:'BPNT',status:'Sudah Cair'},
-          {name:'Dedi P*****',dusun:'Krajan',rt:'02',assistance:'BLT Desa',status:'Sedang Diurus'},
-          {name:'Rina W*****',dusun:'Krajan',rt:'03',assistance:'KIP-Kuliah',status:'Sudah Cair'},
-          {name:'Agus S*****',dusun:'Krajan',rt:'03',assistance:'PKH',status:'Belum Cair'},
-          {name:'Maya L*****',dusun:'Mulyo',rt:'01',assistance:'BPNT',status:'Sudah Cair'}
+          { name: 'Budi S*****', dusun: 'Krajan', rt: '02', assistance: 'PKH', status: 'Sudah Cair' },
+          { name: 'Siti A*****', dusun: 'Krajan', rt: '02', assistance: 'BPNT', status: 'Sudah Cair' },
+          { name: 'Dedi P*****', dusun: 'Krajan', rt: '02', assistance: 'BLT Desa', status: 'Sedang Diurus' },
+          { name: 'Rina W*****', dusun: 'Krajan', rt: '03', assistance: 'KIP-Kuliah', status: 'Sudah Cair' },
+          { name: 'Agus S*****', dusun: 'Krajan', rt: '03', assistance: 'PKH', status: 'Belum Cair' },
+          { name: 'Maya L*****', dusun: 'Mulyo', rt: '01', assistance: 'BPNT', status: 'Sudah Cair' }
         ],
         areas: [
-          {dusun:'Krajan',rt:'02',quota:50,received:45,remaining:5,percent:90},
-          {dusun:'Krajan',rt:'03',quota:40,received:32,remaining:8,percent:80},
-          {dusun:'Mulyo',rt:'01',quota:35,received:29,remaining:6,percent:83}
+          { dusun: 'Krajan', rt: '02', quota: 50, received: 45, remaining: 5, percent: 90 },
+          { dusun: 'Krajan', rt: '03', quota: 40, received: 32, remaining: 8, percent: 80 },
+          { dusun: 'Mulyo', rt: '01', quota: 35, received: 29, remaining: 6, percent: 83 }
         ],
-        areaOptions:['Krajan RT 02','Krajan RT 03','Mulyo RT 01']
+        areaOptions: ['Krajan RT 02', 'Krajan RT 03', 'Mulyo RT 01']
       };
+
       var liveData = demo;
-      var backend = !!(window.google && google.script && google.script.run);
-      var wizard = {type:'usul',step:1,name:'',dusun:'',rt:'',reason:'',note:'',anonymous:true,photoDataUrl:''};
-      var quizIndex = 0, quizYes = 0;
+      var hasGasBackend = !!(window.google && google.script && google.script.run);
+      var hasApiBackend = false;
+      var activeStatusFilter = '';
+      var wizard = { type: 'usul', step: 1, name: '', dusun: '', rt: '', reason: '', note: '', anonymous: true, reporterName: '', photoDataUrl: '', hintMasked: '' };
+      var quizIndex = 0;
+      var quizYes = 0;
       var quizQuestions = [
-        'Apakah penghasilan keluarga sering tidak cukup untuk kebutuhan sehari-hari?',
-        'Apakah ada anggota keluarga yang sakit lama atau membutuhkan perawatan?',
-        'Apakah rumah yang ditempati masih kurang layak atau rusak?',
-        'Apakah ada anak yang berisiko berhenti sekolah karena biaya?'
+        'Apakah penghasilan keluarga sering kurang untuk makan dan belanja sehari-hari?',
+        'Apakah ada anggota keluarga yang sedang sakit lama atau butuh pengobatan?',
+        'Apakah kondisi rumah yang ditempati sekarang rusak atau kurang layak?',
+        'Apakah ada anak sekolah yang terancam berhenti karena tidak ada biaya?'
       ];
       var activeDetail = null;
+      var toastTimer = null;
+      var isSpeaking = false;
 
       function toast(message) {
         var node = document.getElementById('toast');
         node.textContent = message;
         node.classList.add('show');
-        window.setTimeout(function(){ node.classList.remove('show'); }, 3000);
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function() { node.classList.remove('show'); }, 3400);
       }
+
       function escapeHtml(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, function(char) {
-          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
         });
       }
+
       function statusClass(status) {
         return status === 'Sudah Cair' ? 'status-paid' : (status === 'Sedang Diurus' ? 'status-process' : 'status-pending');
       }
-      function callServer(method, args, success, failure) {
+
+      function statusFriendly(status) {
+        if (status === 'Sudah Cair') return '✓ Sudah Cair';
+        if (status === 'Sedang Diurus') return '⏳ Sedang Diurus';
+        return '• Belum Cair';
+      }
+
+      function initials(name) {
+        var clean = String(name || '').replace(/[*]+/g, '').trim();
+        var parts = clean.split(/\s+/).filter(Boolean);
+        if (!parts.length) return '?';
+        if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+        return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+      }
+
+      function callGas(method, args, success, failure) {
         var runner = google.script.run.withSuccessHandler(success).withFailureHandler(function(error) {
           failure(error && error.message ? error.message : 'Terjadi kendala. Coba lagi atau minta bantuan petugas.');
         });
         runner[method].apply(runner, args || []);
       }
+
+      function saveLocalTicket(ticket) {
+        try {
+          var map = JSON.parse(localStorage.getItem('tm-local-tickets') || '{}');
+          map[ticket] = 0;
+          localStorage.setItem('tm-local-tickets', JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function getLocalTicket(code) {
+        try {
+          var map = JSON.parse(localStorage.getItem('tm-local-tickets') || '{}');
+          return Object.prototype.hasOwnProperty.call(map, code) ? map[code] : undefined;
+        } catch (e) {
+          return undefined;
+        }
+      }
+
+      function updateModeBadge(modeText, dotColor) {
+        var badge = document.getElementById('modeBadge');
+        badge.innerHTML = '<span class="h-2.5 w-2.5 rounded-full border border-slate-800 ' + dotColor + '"></span>' + escapeHtml(modeText);
+      }
+
+      function renderKpis(data) {
+        var areas = data.areas || [];
+        var totalQuota = areas.reduce(function(sum, a) { return sum + (Number(a.quota) || 0); }, 0);
+        var totalReceived = areas.reduce(function(sum, a) { return sum + (Number(a.received) || 0); }, 0);
+        var totalRemaining = areas.reduce(function(sum, a) { return sum + (Number(a.remaining) || 0); }, 0);
+
+        document.getElementById('kpiStrip').innerHTML =
+          '<div class="rounded-2xl border-2 border-slate-800 bg-white p-4 shadow-[0_4px_0_#cbd5e1]"><div class="text-xs font-extrabold uppercase text-slate-500">Total Jatah Desa</div><div class="mt-1 text-2xl font-extrabold tabular-nums text-slate-900">' + totalQuota + ' <span class="text-sm font-bold text-slate-500">keluarga</span></div></div>' +
+          '<div class="rounded-2xl border-2 border-slate-800 bg-sky-50 p-4 shadow-[0_4px_0_#38bdf8]"><div class="text-xs font-extrabold uppercase text-sky-800">Sudah Diterima</div><div class="mt-1 text-2xl font-extrabold tabular-nums text-sky-900">' + totalReceived + ' <span class="text-sm font-bold text-sky-700">keluarga</span></div></div>' +
+          '<div class="col-span-2 sm:col-span-1 rounded-2xl border-2 border-slate-800 bg-emerald-50 p-4 shadow-[0_4px_0_#34d399]"><div class="text-xs font-extrabold uppercase text-emerald-800">Sisa Jatah Tersedia</div><div class="mt-1 text-2xl font-extrabold tabular-nums text-emerald-900">' + totalRemaining + ' <span class="text-sm font-bold text-emerald-700">keluarga</span></div></div>';
+      }
+
       function renderData(data) {
         liveData = data || demo;
+        var selectedArea = document.getElementById('areaFilter').value;
+        document.getElementById('resetAreaFilter').classList.toggle('hidden', !selectedArea);
+
+        renderKpis(liveData);
+
         var areaList = document.getElementById('areaList');
         areaList.innerHTML = liveData.areas.length ? liveData.areas.map(function(area) {
-          return '<article class="surface area-card"><div class="flex items-center justify-between gap-2"><strong>Dusun ' + escapeHtml(area.dusun) + ' RT ' + escapeHtml(area.rt) + '</strong><span class="text-sm font-bold text-sky-700">' + Number(area.percent || 0) + '%</span></div><div class="progress" role="progressbar" aria-label="Keluarga penerima bantuan" aria-valuenow="' + Number(area.percent || 0) + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + Math.max(0,Math.min(100,Number(area.percent)||0)) + '%"></span></div><p class="mb-0 text-sm text-slate-600">' + Number(area.received || 0) + ' dari ' + Number(area.quota || 0) + ' keluarga sudah menerima</p><p class="mt-1 mb-0 text-sm text-slate-500">Sisa kuota: ' + Number(area.remaining || 0) + ' keluarga</p></article>';
-        }).join('') : '<div class="empty">Belum ada ringkasan wilayah.</div>';
+          var key = area.dusun + ' RT ' + area.rt;
+          var isSelected = selectedArea === key;
+          var pct = Math.max(0, Math.min(100, Number(area.percent) || 0));
+          return '<button type="button" class="area-card' + (isSelected ? ' active' : '') + '" data-area-card="' + escapeHtml(key) + '" aria-pressed="' + isSelected + '">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<strong class="cartoon-font text-lg text-slate-900">Dusun ' + escapeHtml(area.dusun) + ' · RT ' + escapeHtml(area.rt) + '</strong>' +
+              '<span class="rounded-full border-2 border-slate-800 bg-yellow-200 px-2.5 py-0.5 text-xs font-extrabold text-slate-900 tabular-nums">' + pct + '%</span>' +
+            '</div>' +
+            '<div class="progress" role="progressbar" aria-label="Penyaluran Dusun ' + escapeHtml(area.dusun) + ' RT ' + escapeHtml(area.rt) + '" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>' +
+            '<div class="flex items-center justify-between gap-2 text-sm font-bold">' +
+              '<span class="text-slate-700 tabular-nums">' + Number(area.received || 0) + ' dari ' + Number(area.quota || 0) + ' keluarga</span>' +
+              '<span class="text-emerald-700 tabular-nums">Sisa ' + Number(area.remaining || 0) + '</span>' +
+            '</div>' +
+          '</button>';
+        }).join('') : '<div class="empty">Belum ada data wilayah.</div>';
+
         var select = document.getElementById('areaFilter');
         var old = select.value;
         select.innerHTML = '<option value="">Semua Dusun / RT</option>' + liveData.areaOptions.map(function(option) {
           return '<option value="' + escapeHtml(option) + '">' + escapeHtml(option) + '</option>';
         }).join('');
         if (liveData.areaOptions.indexOf(old) >= 0) select.value = old;
+
         renderRecipients(liveData.recipients);
       }
+
       function renderRecipients(items) {
+        var filtered = activeStatusFilter
+          ? items.filter(function(item) { return item.status === activeStatusFilter; })
+          : items;
+
         var list = document.getElementById('recipientList');
-        document.getElementById('recipientCount').textContent = items.length + ' data ditampilkan';
-        list.innerHTML = items.length ? items.map(function(person,index) {
-          return '<article class="recipient"><div class="person-main"><strong>' + escapeHtml(person.name) + '</strong><div class="mt-1 text-sm text-slate-500">Dusun ' + escapeHtml(person.dusun) + ' · RT ' + escapeHtml(person.rt) + '</div></div><div><span class="text-xs text-slate-500">Jenis bantuan</span><div class="mt-1 font-semibold">' + escapeHtml(person.assistance) + '</div></div><div><span class="text-xs text-slate-500">Kabar bantuan</span><div class="mt-1"><span class="status ' + statusClass(person.status) + '">' + escapeHtml(person.status) + '</span></div></div><button class="text-link row-action" type="button" data-detail="' + index + '">Detail / Sanggah</button></article>';
-        }).join('') : '<div class="empty">Nama belum ditemukan. Coba kata lain atau pilih dusun yang berbeda.</div>';
-      }
-      function loadData(search, area) {
-        document.getElementById('searchMessage').textContent = 'Sedang mencari…';
-        if (!backend) {
-          var term = String(search || '').toLocaleLowerCase('id');
-          var filtered = demo.recipients.filter(function(person,index) {
-            var matches = !term || (person.name + ' ' + demoNames[index] + ' ' + person.dusun + ' RT ' + person.rt + ' ' + person.assistance).toLocaleLowerCase('id').indexOf(term) >= 0;
-            return matches && (!area || person.dusun + ' RT ' + person.rt === area);
-          });
-          renderData({recipients:filtered,areas:demo.areas,areaOptions:demo.areaOptions});
-          document.getElementById('searchMessage').textContent = filtered.length ? 'Hasil pencarian menggunakan data contoh.' : 'Belum ada nama yang cocok.';
+        document.getElementById('recipientCount').textContent = filtered.length + ' warga ditampilkan';
+
+        if (!filtered.length) {
+          list.innerHTML = '<div class="empty"><p class="m-0 text-lg font-extrabold text-slate-800">Nama tidak ditemukan</p><p class="mt-1 mb-0 font-medium">Coba hapus tulisan pencarian atau tekan tombol "Semua".</p></div>';
           return;
         }
-        callServer('getPublicData',[search || '',area || ''],function(data) {
-          renderData(data);
-          document.getElementById('searchMessage').textContent = data.recipients.length ? 'Pencarian selesai.' : 'Belum ada nama yang cocok.';
-        },function(message) {
-          document.getElementById('searchMessage').textContent = message;
-          toast(message);
+
+        list.innerHTML = filtered.map(function(person) {
+          var originalIndex = items.indexOf(person);
+          return '<article class="recipient">' +
+            '<div class="person-main flex items-center gap-3.5 min-w-0">' +
+              '<span class="avatar-badge" aria-hidden="true">' + escapeHtml(initials(person.name)) + '</span>' +
+              '<div class="min-w-0">' +
+                '<strong class="block text-lg font-extrabold text-slate-900 truncate">' + escapeHtml(person.name) + '</strong>' +
+                '<div class="text-sm font-bold text-slate-600">Dusun ' + escapeHtml(person.dusun) + ' · RT ' + escapeHtml(person.rt) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<span class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Jenis Bantuan</span>' +
+              '<span class="program-pill">' + escapeHtml(person.assistance) + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<span class="block text-xs font-extrabold text-slate-500 uppercase mb-1">Kabar Bantuan</span>' +
+              '<span class="status ' + statusClass(person.status) + '">' + escapeHtml(statusFriendly(person.status)) + '</span>' +
+            '</div>' +
+            '<button class="detail-btn row-action" type="button" data-detail="' + originalIndex + '">Lihat / Lapor</button>' +
+          '</article>';
+        }).join('');
+      }
+
+      function filterDemoLocal(search, area) {
+        var term = String(search || '').toLocaleLowerCase('id');
+        var filtered = demo.recipients.filter(function(person, index) {
+          var matches = !term || (person.name + ' ' + demoNames[index] + ' ' + person.dusun + ' RT ' + person.rt + ' ' + person.assistance + ' ' + person.status).toLocaleLowerCase('id').indexOf(term) >= 0;
+          return matches && (!area || person.dusun + ' RT ' + person.rt === area);
+        });
+        renderData({ recipients: filtered, areas: demo.areas, areaOptions: demo.areaOptions });
+        document.getElementById('searchMessage').textContent = filtered.length ? 'Ditemukan ' + filtered.length + ' nama yang cocok.' : 'Belum ada nama yang cocok.';
+      }
+
+      function loadData(search, area) {
+        document.getElementById('searchMessage').textContent = 'Sedang mencari…';
+        if (hasGasBackend) {
+          callGas('getPublicData', [search || '', area || ''], function(data) {
+            renderData(data);
+            document.getElementById('searchMessage').textContent = data.recipients.length ? 'Ditemukan ' + data.recipients.length + ' nama.' : 'Belum ada nama yang cocok.';
+          }, function(message) {
+            document.getElementById('searchMessage').textContent = message;
+            toast(message);
+          });
+          return;
+        }
+
+        if (hasApiBackend) {
+          var qs = '?search=' + encodeURIComponent(search || '') + '&area=' + encodeURIComponent(area || '');
+          fetch('/api/public-data' + qs)
+            .then(function(r) { if (!r.ok) throw new Error('API error'); return r.json(); })
+            .then(function(data) {
+              renderData(data);
+              document.getElementById('searchMessage').textContent = data.recipients.length ? 'Ditemukan ' + data.recipients.length + ' nama.' : 'Belum ada nama yang cocok.';
+            })
+            .catch(function() {
+              filterDemoLocal(search, area);
+            });
+          return;
+        }
+
+        filterDemoLocal(search, area);
+      }
+
+      function showModal(id) {
+        var modal = document.getElementById(id);
+        modal.classList.add('open');
+        var focusable = modal.querySelector('input, button, select, textarea');
+        if (focusable) window.setTimeout(function() { focusable.focus(); }, 30);
+      }
+
+      function closeModal(node) { node.classList.remove('open'); }
+
+      function updateStepper() {
+        document.querySelectorAll('#wizardStepper .step-item').forEach(function(item, idx) {
+          var stepNum = idx + 1;
+          item.classList.toggle('done', stepNum < wizard.step);
+          item.classList.toggle('active', stepNum === wizard.step);
         });
       }
-      function showModal(id) {
-        document.getElementById(id).classList.add('open');
-        var focusable = document.getElementById(id).querySelector('input,button,select,textarea');
-        if (focusable) window.setTimeout(function(){focusable.focus();},30);
-      }
-      function closeModal(node) { node.classList.remove('open'); }
+
       function setWizardTitle() {
-        document.getElementById('wizardTitle').textContent = wizard.type === 'usul' ? 'Ajukan warga butuh bantuan' : 'Laporkan salah sasaran';
-        document.getElementById('wizardSubtitle').textContent = 'Langkah ' + wizard.step + ' dari 3';
+        document.getElementById('wizardTitle').textContent = wizard.type === 'usul' ? 'Ajukan Warga Butuh Bantuan' : 'Lapor Jika Salah Sasaran';
+        document.getElementById('wizardSubtitle').textContent = 'Langkah ' + wizard.step + ' dari 3 (Mudah & Singkat)';
       }
+
       function wizardStepOne() {
         var areas = liveData.areaOptions.length ? liveData.areaOptions : demo.areaOptions;
-        return '<div class="field"><label for="personName">Nama warga yang diusulkan / dilaporkan</label><input id="personName" maxlength="100" required value="' + escapeHtml(wizard.name) + '" placeholder="Tulis nama warga"></div><div class="field"><label for="personArea">Dusun dan RT</label><select id="personArea" required><option value="">Pilih dusun dan RT</option>' + areas.map(function(area){return '<option value="' + escapeHtml(area) + '">' + escapeHtml(area) + '</option>';}).join('') + '</select></div><p class="text-sm text-slate-500">Gunakan informasi yang benar. Nama warga hanya dapat dilihat pengelola yang berwenang.</p>';
+        var hint = wizard.hintMasked
+          ? '<div class="rounded-2xl border-2 border-slate-800 bg-yellow-100 p-3.5 text-sm font-bold text-slate-900 mb-3">Anda melaporkan penerima: ' + escapeHtml(wizard.hintMasked) + '. Tulis nama lengkap atau panggilan yang Anda tahu.</div>'
+          : '';
+        return hint +
+          '<div class="field">' +
+            '<label for="personName">Siapa nama warga yang diajukan / dilaporkan?</label>' +
+            '<input id="personName" maxlength="100" required value="' + escapeHtml(wizard.name) + '" placeholder="Contoh: Ibu Siti / Pak Budi">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="personArea">Tinggal di Dusun &amp; RT mana?</label>' +
+            '<select id="personArea" required><option value="">Tekan untuk memilih Dusun dan RT</option>' +
+            areas.map(function(area) { return '<option value="' + escapeHtml(area) + '">' + escapeHtml(area) + '</option>'; }).join('') +
+            '</select>' +
+          '</div>' +
+          '<p class="text-sm font-semibold text-slate-600 m-0">Tenang, nama lengkap hanya dapat dilihat oleh petugas desa.</p>';
       }
+
       function wizardStepTwo() {
         var reasons = wizard.type === 'usul'
-          ? ['Rumah kurang layak','Pekerjaan tidak tetap','Penghasilan keluarga terbatas','Ada anggota keluarga sakit','Anak berisiko putus sekolah']
-          : ['Punya mobil / toko besar','Keadaan ekonomi sudah mampu','Sudah pindah dari wilayah ini','Informasi penerima tidak sesuai','Alasan lain'];
-        return '<p class="mb-3 text-slate-600">Pilih alasan yang paling sesuai.</p><div class="reason-grid">' + reasons.map(function(reason) {
-          return '<button class="reason-choice ' + (wizard.reason === reason ? 'selected' : '') + '" data-reason="' + escapeHtml(reason) + '" type="button"><span aria-hidden="true">' + (wizard.reason === reason ? '🔘' : '⚪') + '</span>' + escapeHtml(reason) + '</button>';
-        }).join('') + '</div>';
+          ? ['Rumah kurang layak / rusak', 'Pekerjaan tidak tetap', 'Penghasilan kurang untuk makan', 'Ada keluarga yang sakit lama', 'Anak terancam putus sekolah']
+          : ['Sudah punya mobil / toko besar', 'Keluarga sudah hidup mampu', 'Sudah pindah rumah dari sini', 'Data penerima tidak cocok', 'Alasan lainnya'];
+        return '<p class="mb-3 mt-0 text-base font-bold text-slate-800">Pilih satu alasan di bawah ini:</p>' +
+          '<div class="reason-grid">' +
+          reasons.map(function(reason) {
+            var isSelected = wizard.reason === reason;
+            return '<button class="reason-choice ' + (isSelected ? 'selected' : '') + '" data-reason="' + escapeHtml(reason) + '" type="button">' +
+              '<span class="radio-ring" aria-hidden="true"></span>' +
+              '<span>' + escapeHtml(reason) + '</span>' +
+            '</button>';
+          }).join('') +
+          '</div>';
       }
+
       function wizardStepThree() {
-        return '<div class="field"><label for="photoInput">Foto pendukung (boleh dikosongkan)</label><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"><p class="m-0 text-xs text-slate-500">Pilih JPG, PNG, atau WEBP. Maksimal 2 MB. Foto disimpan pribadi untuk petugas.</p></div><div id="photoPreview" class="mb-4"></div><div class="field"><label for="reportNote">Catatan tambahan (boleh dikosongkan)</label><textarea id="reportNote" maxlength="500" placeholder="Ceritakan hal yang perlu diketahui petugas">' + escapeHtml(wizard.note) + '</textarea></div><label class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4"><input id="anonymous" type="checkbox" class="mt-1 h-5 w-5 accent-sky-600" ' + (wizard.anonymous ? 'checked' : '') + '><span><strong>Sembunyikan nama saya (Laporan Rahasia)</strong><span class="mt-1 block text-sm text-slate-500">Jika tidak disembunyikan, Anda boleh mengisi nama untuk dihubungi petugas.</span></span></label><div class="field" id="reporterNameWrap" ' + (wizard.anonymous ? 'hidden' : '') + '><label for="reporterName">Nama pelapor (boleh dikosongkan)</label><input id="reporterName" maxlength="100" placeholder="Nama Anda"></div>';
+        var previewHtml = wizard.photoDataUrl
+          ? '<div class="mt-3"><img src="' + escapeHtml(wizard.photoDataUrl) + '" alt="Foto pilihan Anda" class="max-h-44 rounded-2xl border-2 border-slate-800"><button type="button" id="removePhoto" class="mt-2 block text-sm font-extrabold text-red-700 bg-transparent border-0 p-0">× Hapus foto ini</button></div>'
+          : '';
+        return '<div class="field">' +
+            '<label for="photoInput">Foto rumah / bukti (boleh dikosongkan)</label>' +
+            '<div class="upload-zone">' +
+              '<input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp">' +
+              '<div class="text-base font-extrabold text-slate-900">📷 Tekan di sini untuk pilih foto dari HP</div>' +
+              '<div class="text-xs font-bold text-slate-600 mt-1">Boleh dilewati jika tidak punya foto.</div>' +
+            '</div>' +
+          '</div>' +
+          '<div id="photoPreview" class="mb-3">' + previewHtml + '</div>' +
+          '<div class="field">' +
+            '<label for="reportNote">Cerita tambahan / patokan rumah (boleh dikosongkan)</label>' +
+            '<textarea id="reportNote" maxlength="500" placeholder="Misal: Rumah di sebelah mushola atau dekat pos ronda">' + escapeHtml(wizard.note) + '</textarea>' +
+          '</div>' +
+          '<label class="flex items-start gap-3 rounded-2xl border-2 border-slate-800 bg-yellow-50 p-4 cursor-pointer">' +
+            '<input id="anonymous" type="checkbox" class="mt-1 h-6 w-6 accent-sky-600" ' + (wizard.anonymous ? 'checked' : '') + '>' +
+            '<span><strong class="text-slate-900 text-base">Rahasiakan Nama Saya</strong><span class="mt-1 block text-sm font-medium text-slate-700">Centang ini agar nama Bapak/Ibu tidak diketahui orang lain.</span></span>' +
+          '</label>' +
+          '<div class="field" id="reporterNameWrap" ' + (wizard.anonymous ? 'hidden' : '') + '>' +
+            '<label for="reporterName">Nama Bapak/Ibu (boleh dikosongkan)</label>' +
+            '<input id="reporterName" maxlength="100" value="' + escapeHtml(wizard.reporterName) + '" placeholder="Tulis nama Anda">' +
+          '</div>';
       }
+
       function renderWizard() {
         setWizardTitle();
-        document.querySelectorAll('#wizardModal .steps span').forEach(function(step,index){step.classList.toggle('active', index < wizard.step);});
+        updateStepper();
         var body = document.getElementById('wizardBody');
         body.innerHTML = wizard.step === 1 ? wizardStepOne() : (wizard.step === 2 ? wizardStepTwo() : wizardStepThree());
+
         var actions = document.getElementById('wizardActions');
-        actions.innerHTML = (wizard.step > 1 ? '<button class="btn btn-light" id="wizardBack" type="button">Kembali</button>' : '<span></span>') + (wizard.step < 3 ? '<button class="btn btn-blue" id="wizardNext" type="button">Lanjut</button>' : '<button class="btn ' + (wizard.type === 'usul' ? 'btn-green' : 'btn-orange') + '" id="wizardSend" type="button">Kirim Laporan</button>');
+        actions.innerHTML =
+          (wizard.step > 1 ? '<button class="c-btn c-btn-white" id="wizardBack" type="button">← Kembali</button>' : '<span></span>') +
+          (wizard.step < 3
+            ? '<button class="c-btn c-btn-blue" id="wizardNext" type="button">Lanjut →</button>'
+            : '<button class="c-btn ' + (wizard.type === 'usul' ? 'c-btn-green' : 'c-btn-orange') + '" id="wizardSend" type="button">Kirim Sekarang ✓</button>');
+
         if (wizard.step === 1) {
           var select = document.getElementById('personArea');
           select.value = wizard.dusun && wizard.rt ? wizard.dusun + ' RT ' + wizard.rt : '';
         }
+
         body.querySelectorAll('[data-reason]').forEach(function(button) {
-          button.addEventListener('click',function(){wizard.reason = button.getAttribute('data-reason');renderWizard();});
+          button.addEventListener('click', function() {
+            wizard.reason = button.getAttribute('data-reason');
+            renderWizard();
+          });
         });
+
         if (wizard.step === 3) {
-          document.getElementById('photoInput').addEventListener('change',readPhoto);
-          document.getElementById('anonymous').addEventListener('change',function() {
+          document.getElementById('photoInput').addEventListener('change', readPhoto);
+          var rm = document.getElementById('removePhoto');
+          if (rm) rm.addEventListener('click', function() { wizard.photoDataUrl = ''; renderWizard(); });
+          document.getElementById('anonymous').addEventListener('change', function() {
             wizard.anonymous = this.checked;
             document.getElementById('reporterNameWrap').hidden = this.checked;
           });
         }
+
         var back = document.getElementById('wizardBack');
-        if (back) back.addEventListener('click',function(){wizard.step--;renderWizard();});
+        if (back) {
+          back.addEventListener('click', function() {
+            if (wizard.step === 3) {
+              var noteEl = document.getElementById('reportNote');
+              var repEl = document.getElementById('reporterName');
+              if (noteEl) wizard.note = noteEl.value.trim();
+              if (repEl) wizard.reporterName = repEl.value.trim();
+            }
+            wizard.step--;
+            renderWizard();
+          });
+        }
         var next = document.getElementById('wizardNext');
-        if (next) next.addEventListener('click',wizardNext);
+        if (next) next.addEventListener('click', wizardNext);
         var send = document.getElementById('wizardSend');
-        if (send) send.addEventListener('click',sendReport);
+        if (send) send.addEventListener('click', sendReport);
       }
+
       function wizardNext() {
         if (wizard.step === 1) {
           var name = document.getElementById('personName').value.trim();
           var area = document.getElementById('personArea').value;
-          if (!name || !area) { toast('Isi nama warga dan pilih dusun/RT dahulu.'); return; }
+          if (!name || !area) {
+            toast('Tolong tulis nama warga dan pilih Dusun/RT dulu ya.');
+            return;
+          }
           wizard.name = name;
           var parts = area.match(/^(.*) RT (\d+)$/);
           if (parts) { wizard.dusun = parts[1]; wizard.rt = parts[2]; }
         } else if (!wizard.reason) {
-          toast('Pilih satu alasan agar laporan bisa diteruskan.'); return;
+          toast('Pilih satu alasan dulu sebelum lanjut.');
+          return;
         }
         wizard.step++;
         renderWizard();
       }
+
       function readPhoto(event) {
         var file = event.target.files && event.target.files[0];
-        wizard.photoDataUrl = '';
-        document.getElementById('photoPreview').innerHTML = '';
         if (!file) return;
         if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 2 * 1024 * 1024) {
           event.target.value = '';
-          toast('Pilih foto JPG, PNG, atau WEBP dengan ukuran maksimal 2 MB.'); return;
+          toast('Pilih foto JPG/PNG maksimal 2 MB ya.');
+          return;
         }
         var reader = new FileReader();
         reader.onload = function() {
           wizard.photoDataUrl = String(reader.result);
-          document.getElementById('photoPreview').innerHTML = '<img src="' + escapeHtml(wizard.photoDataUrl) + '" alt="Pratinjau foto yang dipilih" class="max-h-48 rounded-2xl border border-slate-200">';
+          var noteEl = document.getElementById('reportNote');
+          var repEl = document.getElementById('reporterName');
+          if (noteEl) wizard.note = noteEl.value;
+          if (repEl) wizard.reporterName = repEl.value;
+          renderWizard();
         };
-        reader.onerror = function() { toast('Foto tidak dapat dibaca. Coba pilih foto lain.'); };
+        reader.onerror = function() { toast('Foto tidak bisa dibaca. Coba pilih foto lain.'); };
         reader.readAsDataURL(file);
       }
+
       function sendReport() {
         wizard.anonymous = document.getElementById('anonymous').checked;
         wizard.note = document.getElementById('reportNote').value.trim();
         var reporterInput = document.getElementById('reporterName');
-        var payload = {type:wizard.type,name:wizard.name,dusun:wizard.dusun,rt:wizard.rt,reason:wizard.reason,note:wizard.note,anonymous:wizard.anonymous,reporterName:reporterInput ? reporterInput.value.trim() : '',photoDataUrl:wizard.photoDataUrl};
-        var finish = function(result) {
-          document.getElementById('wizardBody').innerHTML = '<div class="ticket-card"><p class="mb-1 font-bold text-slate-800">Laporan berhasil dikirim</p><p class="mb-0 text-sm text-slate-600">Simpan kode ini untuk melihat proses laporan.</p><div class="ticket-code">' + escapeHtml(result.ticket) + '</div><button class="btn btn-blue" id="copyTicket" type="button">Salin Kode Tiket</button></div>';
-          document.getElementById('wizardActions').innerHTML = '<button class="btn btn-light" data-close type="button">Selesai</button><button class="btn btn-blue" id="checkNewTicket" type="button">Lihat Proses</button>';
-          document.getElementById('copyTicket').addEventListener('click',function(){copyText(result.ticket);});
-          document.getElementById('checkNewTicket').addEventListener('click',function(){closeModal(document.getElementById('wizardModal'));document.getElementById('ticketInput').value=result.ticket;document.getElementById('timelineResult').innerHTML='';showModal('ticketModal');lookupTicket(result.ticket);});
-          document.querySelectorAll('#wizardActions [data-close]').forEach(function(button){button.addEventListener('click',function(){closeModal(document.getElementById('wizardModal'));});});
-          document.querySelector('#wizardModal .steps').style.display = 'none';
+        wizard.reporterName = reporterInput ? reporterInput.value.trim() : '';
+
+        var payload = {
+          type: wizard.type,
+          name: wizard.name,
+          dusun: wizard.dusun,
+          rt: wizard.rt,
+          reason: wizard.reason,
+          note: wizard.note,
+          anonymous: wizard.anonymous,
+          reporterName: wizard.anonymous ? '' : wizard.reporterName,
+          photoDataUrl: wizard.photoDataUrl
         };
-        if (backend) {
-          document.getElementById('wizardActions').innerHTML = '<span class="text-sm text-slate-500 self-center">Mengirim laporan…</span>';
-          callServer('createReport',[payload],finish,function(message) {
+
+        var finish = function(result) {
+          saveLocalTicket(result.ticket);
+          document.getElementById('wizardStepper').style.display = 'none';
+          document.getElementById('wizardSubtitle').textContent = 'Laporan sudah tercatat!';
+          document.getElementById('wizardBody').innerHTML =
+            '<div class="ticket-card">' +
+              '<p class="mb-1 text-xl font-extrabold text-slate-900">Terima kasih! Laporan Berhasil Dikirim</p>' +
+              '<p class="mb-0 text-base font-medium text-slate-700">Catat atau foto nomor tiket ini untuk melihat perkembangannya:</p>' +
+              '<div class="ticket-code font-mono-code">' + escapeHtml(result.ticket) + '</div>' +
+              '<div><button class="c-btn c-btn-yellow" id="copyTicket" type="button">Salin Kode Tiket</button></div>' +
+            '</div>';
+          document.getElementById('wizardActions').innerHTML =
+            '<button class="c-btn c-btn-white" data-close type="button">Tutup</button>' +
+            '<button class="c-btn c-btn-blue" id="checkNewTicket" type="button">Cek Proses Tiket →</button>';
+
+          document.getElementById('copyTicket').addEventListener('click', function() { copyText(result.ticket); });
+          document.getElementById('checkNewTicket').addEventListener('click', function() {
+            closeModal(document.getElementById('wizardModal'));
+            document.getElementById('ticketInput').value = result.ticket;
+            document.getElementById('timelineResult').innerHTML = '';
+            showModal('ticketModal');
+            lookupTicket(result.ticket);
+          });
+          document.querySelectorAll('#wizardActions [data-close]').forEach(function(button) {
+            button.addEventListener('click', function() { closeModal(document.getElementById('wizardModal')); });
+          });
+        };
+
+        if (hasGasBackend) {
+          document.getElementById('wizardActions').innerHTML = '<span class="font-bold text-slate-600 self-center">Sedang mengirim…</span>';
+          callGas('createReport', [payload], finish, function(message) {
             toast(message);
             renderWizard();
           });
-        } else {
-          var number = 2041 + Number(localStorage.getItem('tm-demo-count') || 0);
-          localStorage.setItem('tm-demo-count',String(number - 2040));
-          finish({ticket:'TM-' + number});
-          toast('Contoh tersimpan hanya di perangkat ini.');
+          return;
         }
+
+        if (hasApiBackend) {
+          document.getElementById('wizardActions').innerHTML = '<span class="font-bold text-slate-600 self-center">Sedang mengirim…</span>';
+          fetch('/api/reports', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+            .then(function(r) { return r.json().then(function(d) { if (!r.ok) throw new Error(d.error || 'Gagal mengirim.'); return d; }); })
+            .then(finish)
+            .catch(function(err) {
+              toast(err.message);
+              renderWizard();
+            });
+          return;
+        }
+
+        var number = 2041 + Number(localStorage.getItem('tm-demo-count') || 0);
+        localStorage.setItem('tm-demo-count', String(number - 2040));
+        finish({ ticket: 'TM-' + number });
       }
+
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function(){toast('Kode tiket disalin.');},function(){toast('Salin kode ini: ' + text);});
-        } else { toast('Salin kode ini: ' + text); }
+          navigator.clipboard.writeText(text).then(function() { toast('Kode ' + text + ' sudah disalin!'); }, function() { toast('Catat kode ini: ' + text); });
+        } else {
+          toast('Catat kode ini: ' + text);
+        }
       }
-      function openWizard(type) {
-        wizard = {type:type,step:1,name:'',dusun:'',rt:'',reason:'',note:'',anonymous:true,photoDataUrl:''};
-        document.querySelector('#wizardModal .steps').style.display = 'flex';
+
+      function openWizard(type, prefill) {
+        wizard = {
+          type: type,
+          step: 1,
+          name: '',
+          dusun: prefill ? prefill.dusun : '',
+          rt: prefill ? prefill.rt : '',
+          reason: '',
+          note: '',
+          anonymous: true,
+          reporterName: '',
+          photoDataUrl: '',
+          hintMasked: prefill ? prefill.name : ''
+        };
+        document.getElementById('wizardStepper').style.display = 'grid';
         renderWizard();
         showModal('wizardModal');
       }
+
       function trackForm(event) {
         event.preventDefault();
         lookupTicket(document.getElementById('ticketInput').value.trim());
       }
+
       function lookupTicket(code) {
         var target = document.getElementById('timelineResult');
-        target.innerHTML = '<p class="mt-4 text-sm text-slate-500" aria-live="polite">Sedang memeriksa kode…</p>';
-        if (!backend) {
-          var sample = {'TM-1024':2,'TM-1025':1};
-          var step = sample[code.toUpperCase()];
-          if (step === undefined) {
-            target.innerHTML = '<div class="empty mt-4">Kode contoh tidak ditemukan di pratinjau. Setelah dipasang, periksa kode laporan asli.</div>'; return;
-          }
-          renderTimeline({found:true,ticket:code.toUpperCase(),currentStep:step});
+        var upper = String(code || '').trim().toUpperCase();
+        target.innerHTML = '<p class="mt-4 font-bold text-slate-600" aria-live="polite">Sedang memeriksa tiket…</p>';
+
+        if (hasGasBackend) {
+          callGas('getTicketStatus', [upper], function(result) {
+            if (!result.found) {
+              target.innerHTML = '<div class="empty mt-4">Kode tiket belum ditemukan. Periksa kembali huruf dan angkanya.</div>';
+              return;
+            }
+            renderTimeline(result);
+          }, function(message) {
+            target.innerHTML = '<div class="empty mt-4">' + escapeHtml(message) + '</div>';
+          });
           return;
         }
-        callServer('getTicketStatus',[code],function(result) {
-          if (!result.found) { target.innerHTML = '<div class="empty mt-4">Kode tiket belum ditemukan. Periksa kembali penulisannya.</div>'; return; }
-          renderTimeline(result);
-        },function(message){target.innerHTML='<div class="empty mt-4">' + escapeHtml(message) + '</div>';});
+
+        if (hasApiBackend) {
+          fetch('/api/ticket?code=' + encodeURIComponent(upper))
+            .then(function(r) { return r.json().then(function(d) { if (!r.ok) throw new Error(d.error || 'Kode tidak cocok.'); return d; }); })
+            .then(function(result) {
+              if (!result.found) {
+                var localStep = getLocalTicket(upper);
+                if (localStep !== undefined) {
+                  renderTimeline({ found: true, ticket: upper, currentStep: localStep });
+                  return;
+                }
+                target.innerHTML = '<div class="empty mt-4">Kode tiket belum ditemukan. Coba <strong>TM-1024</strong> atau <strong>TM-1025</strong>.</div>';
+                return;
+              }
+              renderTimeline(result);
+            })
+            .catch(function(err) {
+              target.innerHTML = '<div class="empty mt-4">' + escapeHtml(err.message) + '</div>';
+            });
+          return;
+        }
+
+        var sample = { 'TM-1024': 2, 'TM-1025': 1 };
+        var step = sample[upper] !== undefined ? sample[upper] : getLocalTicket(upper);
+        if (step === undefined) {
+          target.innerHTML = '<div class="empty mt-4">Kode tidak ditemukan. Coba contoh <strong>TM-1024</strong> atau <strong>TM-1025</strong>.</div>';
+          return;
+        }
+        renderTimeline({ found: true, ticket: upper, currentStep: step });
       }
+
       function renderTimeline(result) {
-        var steps = ['Laporan Masuk','Dicek Petugas','Survei ke Rumah','Selesai'];
-        document.getElementById('timelineResult').innerHTML = '<div class="mt-5 rounded-2xl bg-slate-50 p-4"><strong>Kode ' + escapeHtml(result.ticket) + '</strong><div class="timeline">' + steps.map(function(label,index) {
-          var state = index < result.currentStep ? 'done' : (index === result.currentStep ? 'current' : '');
-          return '<div class="timeline-step ' + state + '"><span class="timeline-dot">' + (index < result.currentStep ? '✓' : (index + 1)) + '</span><div class="pt-1"><strong>' + label + '</strong>' + (index === result.currentStep ? '<div class="mt-1 text-sm text-sky-700">Proses saat ini</div>' : '') + '</div></div>';
-        }).join('') + '</div></div>';
+        var steps = [
+          { title: 'Laporan Masuk', desc: 'Laporan sudah diterima sistem desa.' },
+          { title: 'Dicek Petugas', desc: 'Petugas desa sedang memeriksa data.' },
+          { title: 'Survei ke Rumah', desc: 'Petugas meninjau langsung ke rumah warga.' },
+          { title: 'Selesai', desc: 'Hasil pemeriksaan sudah diputuskan.' }
+        ];
+        document.getElementById('timelineResult').innerHTML =
+          '<div class="mt-5 rounded-2xl border-2 border-slate-800 bg-white p-5">' +
+            '<div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-slate-200">' +
+              '<span class="text-sm font-extrabold text-slate-600">PROSES TIKET</span>' +
+              '<strong class="font-mono-code text-lg text-sky-800">' + escapeHtml(result.ticket) + '</strong>' +
+            '</div>' +
+            '<div class="timeline">' +
+            steps.map(function(stepObj, index) {
+              var state = index < result.currentStep ? 'done' : (index === result.currentStep ? 'current' : '');
+              return '<div class="timeline-step ' + state + '">' +
+                '<span class="timeline-dot">' + (index < result.currentStep ? '✓' : (index + 1)) + '</span>' +
+                '<div class="pt-0.5">' +
+                  '<div class="flex items-center gap-2 flex-wrap"><strong class="text-base text-slate-900">' + stepObj.title + '</strong>' +
+                  (index === result.currentStep ? '<span class="rounded-full border border-slate-800 bg-yellow-200 px-2.5 py-0.5 text-xs font-extrabold">Sedang di sini</span>' : '') +
+                  '</div>' +
+                  '<p class="m-0 mt-0.5 text-sm font-medium text-slate-600">' + stepObj.desc + '</p>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+            '</div>' +
+          '</div>';
       }
+
       function startQuiz() {
-        quizIndex = 0; quizYes = 0;
+        quizIndex = 0;
+        quizYes = 0;
         renderQuiz();
       }
+
       function renderQuiz() {
         var area = document.getElementById('quizArea');
         if (quizIndex >= quizQuestions.length) {
           var likely = quizYes >= 2;
-          area.innerHTML = '<div class="note-box mt-4"><strong>' + (likely ? 'Anda berpeluang besar dapat bantuan. Siapkan KTP & KK ya!' : 'Dari jawaban ini, mungkin Anda belum memenuhi beberapa kriteria umum.') + '</strong><p class="mb-0 mt-2">Hasil ini bukan keputusan resmi. Petugas desa akan memeriksa keadaan dan ketentuan bantuan yang berlaku.</p></div><button class="btn btn-light mt-4" id="quizAgain" type="button">Ulangi pertanyaan</button>';
-          document.getElementById('quizAgain').addEventListener('click',startQuiz);
+          area.innerHTML =
+            '<div class="rounded-2xl border-2 border-slate-800 ' + (likely ? 'bg-emerald-100' : 'bg-white') + ' p-5">' +
+              '<strong class="text-lg block text-slate-900">' + (likely ? '✓ Bapak/Ibu berpeluang besar dapat bantuan! Siapkan KTP & KK.' : 'Dari jawaban ini, kemungkinan belum memenuhi kriteria utama.') + '</strong>' +
+              '<p class="mb-0 mt-2 text-base font-medium text-slate-800">Terjawab "Ya" pada ' + quizYes + ' dari 4 pertanyaan. Keputusan resmi tetap oleh petugas desa.</p>' +
+              '<div class="flex flex-wrap gap-3 mt-4">' +
+                (likely ? '<button class="c-btn c-btn-green" id="quizApply" type="button">Ajukan Bantuan Sekarang →</button>' : '') +
+                '<button class="c-btn c-btn-white" id="quizAgain" type="button">Ulangi Pertanyaan</button>' +
+              '</div>' +
+            '</div>';
+          document.getElementById('quizAgain').addEventListener('click', startQuiz);
+          var applyBtn = document.getElementById('quizApply');
+          if (applyBtn) applyBtn.addEventListener('click', function() { openWizard('usul'); });
           return;
         }
-        area.innerHTML = '<p class="text-sm font-bold text-sky-700">Pertanyaan ' + (quizIndex + 1) + ' dari 4</p><h3 class="mt-2 text-lg font-bold">' + quizQuestions[quizIndex] + '</h3><div class="quiz-options"><button class="btn btn-green" type="button" data-answer="yes">YA</button><button class="btn btn-light" type="button" data-answer="no">TIDAK</button></div>';
+
+        area.innerHTML =
+          '<div class="rounded-2xl border-2 border-slate-800 bg-white p-5">' +
+            '<div class="text-sm font-extrabold text-sky-800 mb-2">Pertanyaan ' + (quizIndex + 1) + ' dari ' + quizQuestions.length + '</div>' +
+            '<h3 class="mt-0 mb-4 text-xl font-bold text-slate-900 leading-snug">' + quizQuestions[quizIndex] + '</h3>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+              '<button class="c-btn c-btn-green" type="button" data-answer="yes">👍 YA, BETUL</button>' +
+              '<button class="c-btn c-btn-white" type="button" data-answer="no">✕ TIDAK</button>' +
+            '</div>' +
+          '</div>';
         area.querySelectorAll('[data-answer]').forEach(function(button) {
-          button.addEventListener('click',function(){if(button.dataset.answer === 'yes') quizYes++; quizIndex++; renderQuiz();});
+          button.addEventListener('click', function() {
+            if (button.dataset.answer === 'yes') quizYes++;
+            quizIndex++;
+            renderQuiz();
+          });
         });
       }
-      document.getElementById('fontDown').addEventListener('click',function(){var scale=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale'))||1;document.documentElement.style.setProperty('--scale',Math.max(.9,scale-.1).toFixed(1));});
-      document.getElementById('fontUp').addEventListener('click',function(){var scale=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale'))||1;document.documentElement.style.setProperty('--scale',Math.min(1.4,scale+.1).toFixed(1));});
-      document.getElementById('speakGuide').addEventListener('click',function(){
-        if (!('speechSynthesis' in window)) {toast('Suara panduan belum tersedia di peramban ini.');return;}
+
+      function updateFontScale(delta) {
+        var current = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale')) || 1;
+        var next = Math.min(1.4, Math.max(0.9, Number((current + delta).toFixed(1))));
+        document.documentElement.style.setProperty('--scale', String(next));
+        document.getElementById('fontScaleLabel').textContent = Math.round(next * 100) + '%';
+      }
+
+      function setSpeakingUi(speaking) {
+        isSpeaking = speaking;
+        var btn = document.getElementById('speakGuide');
+        btn.classList.toggle('speaking', speaking);
+        document.getElementById('speakLabel').textContent = speaking ? 'Hentikan Suara' : 'Dengarkan Suara';
+      }
+
+      document.getElementById('fontDown').addEventListener('click', function() { updateFontScale(-0.1); });
+      document.getElementById('fontUp').addEventListener('click', function() { updateFontScale(0.1); });
+
+      document.getElementById('speakGuide').addEventListener('click', function() {
+        if (!('speechSynthesis' in window)) {
+          toast('Maaf, suara belum didukung di HP atau browser ini.');
+          return;
+        }
+        if (isSpeaking) {
+          window.speechSynthesis.cancel();
+          setSpeakingUi(false);
+          return;
+        }
         window.speechSynthesis.cancel();
-        var speech = new SpeechSynthesisUtterance('Selamat datang di Transparansi Masyarakat. Ketik nama atau pilih dusun dan RT untuk mencari bantuan. Anda juga dapat mengajukan warga yang membutuhkan, melaporkan salah sasaran, atau melihat proses laporan dengan kode tiket.');speech.lang='id-ID';window.speechSynthesis.speak(speech);
+        var speech = new SpeechSynthesisUtterance('Halo Bapak dan Ibu. Selamat datang di Info Bantuan Warga Desa. Untuk mencari nama penerima bantuan, ketik nama di kotak pencarian lalu tekan Cari Nama. Untuk mengajukan warga yang membutuhkan, tekan kotak hijau. Untuk melapor salah sasaran, tekan kotak oranye. Untuk melihat proses laporan, tekan kotak biru.');
+        speech.lang = 'id-ID';
+        speech.rate = 0.92;
+        speech.onend = function() { setSpeakingUi(false); };
+        speech.onerror = function() { setSpeakingUi(false); };
+        setSpeakingUi(true);
+        window.speechSynthesis.speak(speech);
       });
-      document.getElementById('searchForm').addEventListener('submit',function(event){event.preventDefault();loadData(document.getElementById('searchInput').value.trim(),document.getElementById('areaFilter').value);});
-      document.getElementById('areaFilter').addEventListener('change',function(){loadData(document.getElementById('searchInput').value.trim(),this.value);});
-      document.querySelectorAll('[data-open-wizard]').forEach(function(button){button.addEventListener('click',function(){openWizard(button.dataset.openWizard);});});
-      document.getElementById('openTrack').addEventListener('click',function(){document.getElementById('timelineResult').innerHTML='';showModal('ticketModal');});
-      document.getElementById('trackForm').addEventListener('submit',trackForm);
-      document.getElementById('exampleTicket').addEventListener('click',function(){document.getElementById('ticketInput').value='TM-1024';lookupTicket('TM-1024');});
-      document.getElementById('startQuiz').addEventListener('click',startQuiz);
-      document.getElementById('helpButton').addEventListener('click',function(){showModal('helpModal');});
-      document.getElementById('detailReport').addEventListener('click',function(){closeModal(document.getElementById('detailModal'));openWizard('sanggah');});
-      document.getElementById('recipientList').addEventListener('click',function(event){
+
+      var searchInput = document.getElementById('searchInput');
+      var clearBtn = document.getElementById('clearSearch');
+      searchInput.addEventListener('input', function() {
+        clearBtn.classList.toggle('visible', Boolean(searchInput.value));
+      });
+      clearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        clearBtn.classList.remove('visible');
+        loadData('', document.getElementById('areaFilter').value);
+        searchInput.focus();
+      });
+
+      document.getElementById('searchForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        loadData(searchInput.value.trim(), document.getElementById('areaFilter').value);
+      });
+      document.getElementById('areaFilter').addEventListener('change', function() {
+        loadData(searchInput.value.trim(), this.value);
+      });
+      document.getElementById('resetAreaFilter').addEventListener('click', function() {
+        document.getElementById('areaFilter').value = '';
+        loadData(searchInput.value.trim(), '');
+      });
+
+      document.getElementById('areaList').addEventListener('click', function(event) {
+        var card = event.target.closest('[data-area-card]');
+        if (!card) return;
+        var chosen = card.getAttribute('data-area-card');
+        var select = document.getElementById('areaFilter');
+        select.value = select.value === chosen ? '' : chosen;
+        loadData(searchInput.value.trim(), select.value);
+        if (select.value) {
+          document.getElementById('daftar-penerima').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.getElementById('statusFilterBar').addEventListener('click', function(event) {
+        var chip = event.target.closest('[data-status]');
+        if (!chip) return;
+        activeStatusFilter = chip.getAttribute('data-status');
+        document.querySelectorAll('#statusFilterBar .filter-chip').forEach(function(btn) {
+          btn.classList.toggle('active', btn === chip);
+        });
+        renderRecipients(liveData.recipients);
+      });
+
+      document.querySelectorAll('[data-open-wizard]').forEach(function(button) {
+        button.addEventListener('click', function() { openWizard(button.dataset.openWizard); });
+      });
+
+      document.getElementById('openTrack').addEventListener('click', function() {
+        document.getElementById('timelineResult').innerHTML = '';
+        showModal('ticketModal');
+      });
+      document.getElementById('trackForm').addEventListener('submit', trackForm);
+      document.getElementById('exampleTicket').addEventListener('click', function() {
+        document.getElementById('ticketInput').value = 'TM-1024';
+        lookupTicket('TM-1024');
+      });
+      document.getElementById('exampleTicket2').addEventListener('click', function() {
+        document.getElementById('ticketInput').value = 'TM-1025';
+        lookupTicket('TM-1025');
+      });
+
+      document.getElementById('startQuiz').addEventListener('click', startQuiz);
+      document.getElementById('helpButton').addEventListener('click', function() { showModal('helpModal'); });
+
+      document.getElementById('detailReport').addEventListener('click', function() {
+        closeModal(document.getElementById('detailModal'));
+        openWizard('sanggah', activeDetail);
+      });
+
+      document.getElementById('recipientList').addEventListener('click', function(event) {
         var button = event.target.closest('[data-detail]');
         if (!button) return;
         activeDetail = liveData.recipients[Number(button.dataset.detail)];
-        if (activeDetail) showModal('detailModal');
+        if (!activeDetail) return;
+        document.getElementById('detailSummary').innerHTML =
+          '<div class="flex items-center gap-3 mb-3">' +
+            '<span class="avatar-badge" aria-hidden="true">' + escapeHtml(initials(activeDetail.name)) + '</span>' +
+            '<div>' +
+              '<strong class="block text-lg text-slate-900">' + escapeHtml(activeDetail.name) + '</strong>' +
+              '<span class="text-sm font-bold text-slate-600">Dusun ' + escapeHtml(activeDetail.dusun) + ' · RT ' + escapeHtml(activeDetail.rt) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3 pt-3 border-t-2 border-slate-200 text-sm">' +
+            '<div><span class="block text-xs font-extrabold text-slate-500">Jenis Bantuan</span><strong class="text-base">' + escapeHtml(activeDetail.assistance) + '</strong></div>' +
+            '<div><span class="block text-xs font-extrabold text-slate-500 mb-1">Status</span><span class="status ' + statusClass(activeDetail.status) + '">' + escapeHtml(statusFriendly(activeDetail.status)) + '</span></div>' +
+          '</div>';
+        showModal('detailModal');
       });
-      document.querySelectorAll('[data-close]').forEach(function(button){button.addEventListener('click',function(){var modal=button.closest('.modal-backdrop');if(modal)closeModal(modal);});});
-      document.querySelectorAll('.modal-backdrop').forEach(function(modal){modal.addEventListener('click',function(event){if(event.target===modal)closeModal(modal);});});
-      document.addEventListener('keydown',function(event){if(event.key==='Escape')document.querySelectorAll('.modal-backdrop.open').forEach(closeModal);});
 
-      if (backend) {
-        callServer('getPublicData',['',''],renderData,function(message){renderData(demo);toast(message);});
+      document.querySelectorAll('[data-close]').forEach(function(button) {
+        button.addEventListener('click', function() {
+          var modal = button.closest('.modal-backdrop');
+          if (modal) closeModal(modal);
+        });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function(modal) {
+        modal.addEventListener('click', function(event) {
+          if (event.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(closeModal);
+        }
+      });
+
+      // Boot: GAS -> Vercel /api -> Local demo fallback
+      if (hasGasBackend) {
+        updateModeBadge('Terhubung ke Data Desa', 'bg-emerald-400');
+        callGas('getPublicData', ['', ''], renderData, function(message) {
+          renderData(demo);
+          toast(message);
+        });
       } else {
-        renderData(demo);
+        fetch('/api/public-data')
+          .then(function(r) { if (!r.ok) throw new Error('no api'); return r.json(); })
+          .then(function(data) {
+            hasApiBackend = true;
+            updateModeBadge('Aplikasi Web (Vercel / API)', 'bg-emerald-400');
+            renderData(data);
+          })
+          .catch(function() {
+            hasApiBackend = false;
+            updateModeBadge('Mode Pratinjau Contoh', 'bg-sky-400');
+            renderData(demo);
+          });
       }
     })();
   </script>

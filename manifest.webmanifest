@@ -1,0 +1,18 @@
+{
+  "name": "TransparansiMasyarakat — Info Bantuan Desa",
+  "short_name": "Bantuan Desa",
+  "description": "Portal bantuan sosial warga desa yang mudah dipahami untuk cek penerima, usulan, dan laporan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF6",
+  "theme_color": "#0284C7",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
